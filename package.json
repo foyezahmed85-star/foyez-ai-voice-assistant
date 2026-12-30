@@ -1,0 +1,66 @@
+{
+  "name": "foyez-voice-agent",
+  "version": "6.0.0",
+  "description": "Foyez AI Voice Assistant - free voice-controlled Windows AI assistant created by Foyez Ahmed",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win zip:x64"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.foyez.voiceai",
+    "productName": "Foyez AI Voice Assistant",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "health.js",
+      "index.html",
+      "styles.css",
+      "package.json",
+      "icon.ico",
+      "icon.png",
+      "website.html",
+      "input-native.js",
+      "node_modules/koffi/**",
+      "node_modules/@koromix/koffi-win32-x64/**",
+      "humanoid.jpg",
+      "qrcode-lib.js",
+      "companion.html"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "asarUnpack": [
+      "node_modules/@koromix/koffi-win32-x64/**",
+      "node_modules/koffi/**"
+    ],
+    "extraFiles": [
+      {
+        "from": "INSTALL.bat",
+        "to": "INSTALL.bat"
+      },
+      {
+        "from": "INSTALL-BANGLA.txt",
+        "to": "INSTALL-BANGLA.txt"
+      }
+    ]
+  },
+  "productName": "Foyez AI Voice Assistant",
+  "dependencies": {
+    "koffi": "^3.5.1",
+    "qrcode-generator": "^2.0.4"
+  }
+}

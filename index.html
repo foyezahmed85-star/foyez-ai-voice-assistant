@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foyez AI Voice Assistant</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div class="shell">
+  <aside class="sideMenu">
+    <img class="logo" src="icon.png" alt="Foyez AI Voice Assistant logo">
+    <div class="sideTitle">Foyez AI<br><span>Voice Assistant</span></div>
+    <button class="sideBtn" data-panel="helpPanel">▶ Getting Started</button>
+    <button class="sideBtn" data-panel="settingsPanel">⚙ Settings</button>
+    <button class="sideBtn" data-panel="connPanel">🔌 Connection</button>
+    <button class="sideBtn" data-panel="aiPanel">✉ Email &amp; Telegram</button>
+    <button class="sideBtn" data-panel="toolsPanel">🧰 Tools</button>
+    <button class="sideBtn" data-panel="memoryPanel">💾 Memory</button>
+    <button class="sideBtn" data-panel="updatePanel">⬆ Update</button>
+    <button class="sideBtn" data-panel="aboutPanel">ℹ About</button>
+    <button class="sideBtn" id="sideWebsite">🌐 Website</button>
+    <div class="sideFoot">v6.0.0 · Free</div>
+  </aside>
+  <main>
+    <header><span class="pill" id="pill">● Sleeping</span><h1 style="font-size:22px">FOYEZ <span style="color:#67e8f9">AI VOICE ASSISTANT</span></h1><span class="pill soft">Windows · Free</span></header>
+    <div id="faceStage">
+      <div id="faceWrap" title="Click to wake up">
+        <canvas id="bodyCanvas" width="860" height="840"></canvas>
+        <img id="ownPhotoImg" alt="" hidden>
+        <img id="humanoidImg" src="humanoid.jpg" alt="" hidden>
+      </div>
+      <div id="transcript" aria-live="polite">🎙️ You / AI words will appear here</div>
+    </div>
+    <div class="hudCards">
+      <div class="hudCard"><b>◷ LOCAL TIME</b><div id="hudClock">--:--</div></div>
+      <div class="hudCard"><b>✦ VERSION</b><div>6.0.0</div></div>
+      <div class="hudCard"><b>⬢ SYSTEM</b><div id="hudState">Standby</div></div>
+    </div>
+    <div id="status">Sleeping — click the AI to wake up</div>
+    <section id="keyPanel" hidden>
+      <p>Paste your own free Gemini API key here. The key stays only on this laptop.</p>
+      <input id="keyInput" type="password" placeholder="Gemini API key" autocomplete="off">
+      <button id="saveKey">Save and wake up</button>
+    </section>
+    <div id="pinnedRow" class="pinnedRow" hidden></div>
+    <div class="row">
+      <button id="sleepBtn" hidden>🌙 Sleep</button><button id="voiceBtn">🔊 Voice ON</button><button id="micBtn">🎙️ Mic ON</button>
+      <label class="toggle"><input type="checkbox" id="fullControl" checked> Full PC control (my permission)</label>
+      <select id="language">
+        <option value="auto">English</option>
+        <option value="bn">Bangla</option>
+        <option value="hi">🇮🇳 Hindi</option>
+        <option value="en">🇬🇧 English</option>
+      </select>
+      <select id="mode">
+        <option value="online">☁️ Online Gemini</option>
+        <option value="local">🏠 Local (no internet)</option>
+      </select>
+      <select id="model">
+        <option value="gemini-4-live">Gemini Live 4</option>
+        <option value="gemini-3.8-live">Gemini Live 3.8</option>
+      </select>
+    </div>
+    <div class="quick">
+      <button data-say="Open YouTube">▶️ Open YouTube</button>
+      <button data-say="Look at the screen and tell me what is open">👁️ See screen</button>
+      <button data-say="Open Notepad and write my name">📝 Write in Notepad</button>
+    </div>
+    
+    
+    <section id="toolsPanel" class="panel" hidden><h2>🧰 Tools</h2>
+      <p class="guideNote">Only tools that really work are listed here. Everything else was removed in v6.0.0 to keep the app clean and professional.</p>
+      <div class="quick">
+        <button data-panel="translatePanel">🌍 Translator</button>
+        <button data-panel="remindPanel">⏰ Reminders</button>
+        <button data-panel="notesPanel">📝 Notes &amp; To-do</button>
+        <button data-panel="imagePanel">🖼 Image Maker</button>
+        <button data-panel="emailWriterPanel">✉ Email Writer</button>
+        <button data-panel="filePanel">📄 File Help</button>
+        <button data-panel="lifePanel">🌦 Weather · News · Music</button>
+        <button data-panel="systemPanel">💻 System Info</button>
+        <button data-panel="localPanel">🏠 Local Mode</button>
+        <button data-panel="looksPanel">🎨 Appearance</button>
+        <button data-panel="historyPanel">💬 Chat History</button>
+        <button data-panel="keyGuide">🔑 Free API Keys</button>
+        <button data-panel="healthPanel">🩺 Self Check</button>
+      </div>
+    </section>
+    <section id="helpPanel" class="panel" hidden><h2>▶ Getting Started — how to run &amp; activate</h2>
+      <ol class="steps">
+        <li><b>Install:</b> download the Windows zip, extract it, open the folder and double-click <b>INSTALL.bat</b> (or the app icon). If Windows shows a blue protection screen, click <b>More info → Run anyway</b>.</li>
+        <li><b>Get your free key:</b> open <b>Tools → Free API Keys → Gemini</b>, sign in with Google, click <b>Create API key</b>, and copy the key. It is free — never give a card.</li>
+        <li><b>Activate:</b> click the sleeping AI face, paste your key, then press <b>Save and wake up</b>. The key stays only on your PC.</li>
+        <li><b>Talk:</b> just speak. Try: “Open YouTube”, “Write my name in Notepad”, “What is the weather?” Click the face again to sleep / wake.</li>
+        <li><b>Permissions:</b> in <b>Settings</b> choose <b>Full PC control</b> (acts without asking) or <b>Ask before action</b> (shows an Allow box first). Sending, deleting, buying and passwords always ask.</li>
+        <li><b>Voice &amp; mic:</b> use the <b>Voice ON/OFF</b> and <b>Mic ON/OFF</b> buttons under the face. Optional wake word “Hey Foyez” is in Settings.</li>
+        <li><b>More AI brains (optional):</b> <b>Connection</b> lets you add free Groq / OpenRouter / Cerebras keys as backup. <b>Email &amp; Telegram</b> connects email alerts and phone commands.</li>
+        <li><b>Something wrong?</b> Ask me “What’s wrong?” or open <b>Tools → Self Check</b> — I will say the problem and the exact fix.</li>
+        <li><b>Update:</b> open <b>Update → Check for update</b>. Your keys and memory are kept.</li>
+      </ol>
+      <p class="guideNote">Runs smoothly even on a low-quality PC — the heavy AI work happens in the cloud. Free limits can change; when a free limit ends, nothing is charged.</p>
+    </section>
+    <section id="healthPanel" class="panel" hidden><h2>🩺 Self Check — what is wrong &amp; how to fix it</h2>
+      <p class="guideNote">I check myself: internet, API key, microphone, voice, typing control and backup AI. If something is wrong, I say the problem and the exact fix — here on screen and out loud. You can also just ask me: <b>“What’s wrong?”</b> or <b>“Check yourself”</b>.</p>
+      <div class="row"><button id="healthRun">▶ Run self check now</button></div>
+      <div id="healthResults"><p class="guideNote">Not checked yet this session.</p></div>
+    </section>
+    <section id="settingsPanel" class="panel" hidden><h2>⚙️ Settings</h2>
+      <div class="row"><label>Language <select id="setLang"></select></label>
+      <label>Model <select id="setModel"><option value="gemini-4-live">Gemini Live 4</option><option value="gemini-3.8-live">Gemini Live 3.8</option></select></label></div>
+      <h3>🛡️ Permission mode</h3>
+      <div class="row"><label class="toggle"><input type="radio" name="permMode" id="permFull" checked> Full PC control — do it without asking (my permission)</label></div>
+      <div class="row"><label class="toggle"><input type="radio" name="permMode" id="permAsk"> Ask before action — show Allow box before click / type / open app</label></div>
+      <p class="guideNote" id="permStatus">Mode: Full PC control</p><div class="row"><label class="toggle"><input type="checkbox" id="ultraToggle"> 🚀 ULTRA / Full PC control mode</label><span id="ultraStatus" class="connStatus idle">Ultra OFF</span></div><p class="guideNote">Ultra ON = full PC control without asking for click/type/open (your permission). Sending to a client, deleting, buying and passwords ALWAYS still ask / stay blocked.</p>
+      <div class="row" hidden><label class="toggle"><input type="checkbox" id="setFull"> Full PC control</label>
+      <button id="setFs">⛶ Full Screen</button></div>
+      <div class="row"><label class="toggle"><input type="checkbox" id="notifyToggle" checked> Windows notifications</label><button id="notifyTest">Test notification</button></div>
+      <div class="row"><label class="toggle"><input type="checkbox" id="voiceToggle" checked> 🔊 Voice replies</label>
+      <label class="toggle"><input type="checkbox" id="micToggle" checked> 🎙️ Microphone</label></div>
+      <div class="row"><label class="toggle"><input type="checkbox" id="wakeToggle"> 🎙️ Wake word "Hey Foyez"</label><span id="wakeStatus" class="connStatus idle">Off — click the AI to wake (always works)</span></div>
+      <p class="guideNote">Wake word privacy: when ON, the microphone listens on this laptop only for the words "Hey Foyez" while sleeping. Nothing is recorded or sent until it wakes. Turn it OFF anytime; click-to-wake always works.</p>
+      <div class="row"><label class="toggle"><input type="checkbox" id="timeAnnounceToggle" checked> 🕐 Announce the time every 30 minutes</label><span id="timeAnnounceStatus" class="connStatus idle"></span></div>
+      <div class="row"><label class="toggle"><input type="checkbox" id="startWindowsToggle"> 🚀 Start with Windows</label><span id="startWindowsStatus" class="connStatus idle"></span></div>
+      <div class="row"><label class="toggle"><input type="checkbox" id="morningSummaryToggle" checked> ☀️ Morning today summary</label><button id="todaySummaryBtn" class="ghost">▶️ Play today's summary now</button></div>
+      <div class="row"><label class="toggle"><input type="checkbox" id="stopInsideToggle"> ⛔ Stop assistant activity (Settings only)</label><span id="stopInsideStatus" class="connStatus idle">Running</span></div>
+      <p class="guideNote">There is no stop button on the front screen. Secret switch: click the character's mouth to stop, click the mouth again to start. This Settings switch does the same.</p>
+      <p class="guideNote">Voice replies OFF = no spoken replies or spoken email announcements (text + Windows notification still show). Microphone OFF = it cannot hear you until you turn it back on. Both are remembered.</p>
+      <div class="row"><span id="inputStatusLine" class="connStatus idle">Input: checking…</span></div>
+      <div class="row"><button id="typingTest">⌨️ Test typing</button>
+      <span id="typingTestStatus" class="connStatus idle">Opens Notepad, types a test line, reads it back — honest result</span></div>
+      <div class="row"><button id="clickTest">🎯 Click precision test</button>
+      <span id="clickTestStatus" class="connStatus idle">Arrow moves to 3 points — reports intended vs actual click position</span></div>
+      <p class="guideNote">When I click something for you, this window steps aside so you can SEE the click, then it comes back. Say "Bluetooth settings" and I open that page directly.</p>
+    </section>
+    <section id="updatePanel" class="panel" hidden><h2>⬆️ Update</h2>
+      <p class="guideNote">Current version: <b>5.6.0</b></p>
+      <div class="row"><input id="updUrl" placeholder="Update check URL (GitHub Releases API)" style="flex:1;min-width:280px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      <button id="updCheck">⬆️ Check for update</button></div>
+      <p class="guideNote" id="updStatus">Auto-update is set up. Press Check, then: Check → Download → Install &amp; restart. Old version backup is kept; your keys and memory are never touched.</p>
+      <div class="row"><button id="updDownload" disabled>⬇️ Download update</button><button id="updInstall" disabled>🔄 Install update &amp; restart</button></div>
+      <div class="row"><progress id="updProgress" value="0" max="100" style="flex:1;height:18px"></progress><span id="updPct" class="connStatus idle"></span></div>
+    </section>
+    
+    <section id="brainPanel" class="panel" hidden><h2>🧠 Brain View — what I remember about you</h2>
+      <p class="guideNote">Each glowing node is a saved memory, conversation topic or skill. Move the mouse over a node to read it. Everything stays on this laptop.</p>
+      <div style="position:relative"><canvas id="brainCanvas" width="760" height="420" style="width:100%;border-radius:18px;background:radial-gradient(circle at 50% 45%,#10294d,#02040a 75%);border:1px solid rgba(103,232,249,.4)"></canvas>
+      <div id="brainTip" class="guideNote" style="min-height:24px"></div></div>
+      <div class="row"><button id="brainRefresh">🔄 Refresh brain</button><button data-panel="memoryPanel" class="ghost">💾 Open Memory</button></div>
+      <ul id="brainList"></ul>
+    </section>
+    <section id="skillsPanel" class="panel" hidden><h2>⚡ Skills — teach me how you want work done</h2>
+      <p class="guideNote">Teach me your way: e.g. "When I say bazar list, always write in Bangla" or "For client design, first show me, never send alone". Saved on this laptop and used in every conversation. You can also say by voice: "Mone rakho, …".</p>
+      <div class="row"><input id="skillInput" placeholder="Teach a skill / rule…" style="flex:1;min-width:260px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff"><button id="skillAdd">⚡ Teach skill</button></div>
+      <ul id="skillList"></ul><div id="skillStatus" class="guideNote"></div>
+    </section>
+    <section id="personaPanel" class="panel" hidden><h2>💛 Persona — voice &amp; personality</h2>
+      <p class="guideNote">Choose how I talk. Applies from the next wake-up. Your character/look stays the same.</p>
+      <div class="quick" id="personaBtns">
+        <button data-persona="friendly">😊 Friendly Helper</button><button data-persona="professor">🎓 Calm Professor</button>
+        <button data-persona="energetic">⚡ Energetic Friend</button><button data-persona="gentle">🌸 Gentle Voice</button>
+        <button data-persona="commander">🛡️ Deep Commander</button>
+      </div>
+      <h3>✨ Custom persona</h3>
+      <div class="row"><input id="personaName" placeholder="Persona name — e.g. Bondhu" style="flex:1;min-width:160px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      <input id="personaStyle" placeholder="Style — e.g. funny, short answers, calls me boss" style="flex:2;min-width:220px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      <select id="personaVoice"><option value="Aoede">Voice: Aoede (warm)</option><option value="Kore">Voice: Kore (gentle)</option><option value="Puck">Voice: Puck (energetic)</option><option value="Charon">Voice: Charon (calm deep)</option><option value="Fenrir">Voice: Fenrir (strong)</option></select>
+      <button id="personaSave">💛 Save custom persona</button></div>
+      <div id="personaStatus" class="guideNote"></div>
+    </section>
+    <section id="workshopPanel" class="panel" hidden><h2>🛠️ Workshop — design, diagram &amp; 3D-look models</h2>
+      <p class="guideNote">Free generation (Pollinations, needs internet). Say by voice: "Workshop e drone er 3D model banao". Result shows here, saves in Pictures/FoyezAI, and sending to a client always asks you first.</p>
+      <div class="row"><select id="workshopKind"><option value="design">🎨 Design</option><option value="diagram">📐 Diagram</option><option value="3d">🧊 3D-look model</option><option value="logo">🔷 Logo</option><option value="poster">🖼️ Poster</option></select>
+      <input id="workshopInput" placeholder="What to make? e.g. sports drone, blue and black" style="flex:1;min-width:260px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      <button id="workshopBtn">🛠️ Make in Workshop</button></div>
+      <div style="text-align:center"><img id="workshopOut" alt="" style="max-width:100%;border-radius:14px"></div>
+      <div id="workshopStatus" class="guideNote"></div>
+      <div class="row"><button id="workshopSendTg" class="ghost">📱 Send to Telegram</button><button id="workshopSendMail" class="ghost">✉️ Email to client</button></div>
+    </section>
+    <section id="todayPanel" class="panel" hidden><h2>📰 Today — time, weather &amp; headlines</h2>
+      <div id="todayClock" style="font-size:26px;font-weight:800"></div>
+      <div id="todayBody" class="guideNote">Press refresh for today's weather and headlines.</div>
+      <div class="row"><button id="todayRefresh">🔄 Refresh today</button><button id="todaySpeak" class="ghost">🔊 Read headlines aloud</button></div>
+    </section>
+    <section id="memoryPanel" class="panel" hidden><h2>💾 Memory</h2>
+      <p class="guideNote">Notes and past conversation summaries are saved only on this laptop and remembered next time. Passwords and keys are never saved in memory.</p>
+      <div class="row"><input id="memInput" placeholder="Write something to remember"><button id="memAdd">Save</button></div>
+      <ul id="memList"></ul>
+      <h3>Conversation memory</h3>
+      <ul id="convMemList"></ul>
+      <button id="convMemClear" class="ghost">Clear conversation memory</button>
+      <h3>☁️ Cloud Memory (free, optional)</h3>
+      <p class="guideNote">Local memory always works. To also keep memory in your own free cloud: create a free Supabase project, make a table named <b>foyez_memory</b> with one <b>payload</b> column (type jsonb) and allow insert for the anon role, then paste your project URL and anon key here. Nothing is uploaded until you press Sync now.</p>
+      <div class="row"><input id="cloudUrl" placeholder="https://your-project.supabase.co" style="flex:1;min-width:240px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      <input id="cloudKey" type="password" placeholder="Supabase anon key" style="flex:1;min-width:200px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff"></div>
+      <div class="row"><button id="cloudSave">Save cloud settings</button><button id="cloudSync">Sync now</button><span id="cloudStatus" class="connStatus idle">Cloud not set up</span></div>
+    </section>
+<section id="localPanel" class="panel" hidden>
+      <h2>🏠 Local mode — works without internet</h2>
+      <p class="guideNote">In local mode, opening apps, volume, screenshot, notes and time work without internet. For big questions you need free <b>Ollama</b>: <button data-site="ollama">Ollama download</button> then download the <b>qwen2.5:3b</b> model once. Everything else works even without Ollama.</p>
+      <div class="localRow">
+        <input id="localInput" type="text" placeholder="Type a command: open YouTube, volume up, write a note...">
+        <button id="localSend">Send</button>
+        <button id="localMic">🎙️ Speak</button>
+      </div>
+      <h3>💬 Ask by text — free backup AI</h3>
+      <p class="guideNote">If Gemini voice free limit finishes, type here. It automatically uses your other connected free AIs (Groq, Cerebras, OpenRouter…) so you are never stuck.</p>
+      <div class="localRow"><input id="backupInput" type="text" placeholder="Type your question in Bangla, Hindi or English"><button id="backupSend">Ask backup AI</button></div>
+      <div id="backupAnswer" class="guideNote"></div>
+      <div class="quick">
+        <button data-local="what time is it">🕐 Time</button>
+        <button data-local="volume up">🔊 Volume +</button>
+        <button data-local="volume down">🔉 Volume −</button>
+        <button data-local="take a screenshot">📸 Screenshot</button>
+        <button data-local="open downloads">⬇️ Downloads</button>
+        <button data-local="pause music">⏯️ Play/Pause</button>
+      </div>
+    </section>
+    
+    
+    <section id="connPanel" class="panel" hidden>
+      <h2>🔌 Connect Centre</h2>
+      <p class="guideNote">Connect your AIs inside the app. Paste a free key, Save, then Test — the status shows the real result. Keys stay only on this laptop.</p>
+      <div id="connectGrid" class="connectGrid"></div>
+      <h3>🆓 Free connectors (no key needed)</h3>
+      <div class="quick"><button id="freeWeather">🌦️ Weather — Test</button><button id="freeSearch">🔎 Web Search — Test</button><span id="freeStatus" class="connStatus idle">Not tested yet</span></div>
+      <h3>🧩 Custom plugins — add your own</h3>
+      <p class="guideNote">Add any AI/API service: name, API base URL and key. Test really pings it. Keys stay encrypted on this laptop.</p>
+      <div class="row"><input id="plugName" placeholder="Plugin name" style="flex:1;min-width:140px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      <input id="plugUrl" placeholder="https://api.example.com/v1" style="flex:2;min-width:220px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      <input id="plugKey" type="password" placeholder="API key" style="flex:1;min-width:160px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff"></div>
+      <div class="row"><button id="plugAdd">Add custom plugin</button><span id="plugStatus" class="connStatus idle"></span></div>
+      <div id="plugList"></div>
+    </section>
+    <section id="aiPanel" class="panel" hidden>
+      <h2>✉️ Email connect + Web accounts</h2>
+      <p class="guideNote">These open in your browser — sign in there once. The assistant can then work with them on screen with your permission. This is not a direct account connection.</p>
+      <h3>📧 Connect your email (real connection)</h3>
+      <p class="guideNote">Connect inside the app with an <b>App Password</b> (Gmail: turn on 2-Step Verification, then create an App Password — never use your normal password). It stays encrypted on this laptop and is only sent to your email provider to check your inbox.</p>
+      <div class="row">
+        <select id="emailProvider"><option value="gmail">Gmail</option><option value="outlook">Outlook</option><option value="yahoo">Yahoo</option></select>
+        <input id="emailAddress" type="email" placeholder="your@email.com" style="flex:1;min-width:200px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+        <input id="emailPassword" type="password" placeholder="App password" style="flex:1;min-width:160px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      </div>
+      <div class="row"><button id="emailSave">Save email</button><button id="emailCheck">Test / Check inbox</button><button id="emailDisconnect" class="ghost">Disconnect</button><span id="emailStatus" class="connStatus idle">Email not connected</span></div><p class="guideNote" id="emailWatch">Once connected, email stays connected: I check every 2 minutes and tell you when a new email arrives.</p>
+      <h3>🌐 Web accounts (open in browser)</h3>
+      <div class="quick">
+        <button data-site="gmail">Open Gmail</button>
+        <button data-site="calendar">Open Calendar</button>
+        <button data-site="whatsapp">Open WhatsApp Web</button>
+        <button data-site="telegram">Open Telegram Web</button>
+        <button data-site="drive">Open Drive</button>
+        <button data-site="youtube">Open YouTube</button>
+        <button data-site="facebook">Open Facebook</button>
+      </div>
+      <h3>📱 Telegram bot + phone control (real connection)</h3>
+      <p class="guideNote">Create your own free bot: open Telegram → search <b>@BotFather</b> → /newbot → copy the token → paste here. Then: new Telegram messages are announced by voice, and you can send commands from your phone (e.g. "open youtube", "weather", "remind me in 10 minutes to drink tea") — the app runs them here respecting your Permission mode. Only your chat is accepted after first message pairing.</p>
+      <div class="row"><input id="tgToken" type="password" placeholder="Telegram bot token" style="flex:1;min-width:240px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      <button id="tgSave">Connect Telegram</button><button id="tgOff" class="ghost">Disconnect</button><span id="tgStatus" class="connStatus idle">Telegram not connected</span></div>
+      <p class="guideNote">WhatsApp: there is no safe free direct connection, so WhatsApp opens in the browser (button above) — the assistant can read/click it on screen with your permission. It is not shown as directly connected because it is not.</p>
+      <h3>Ask all connected AIs</h3>
+      <div class="localRow">
+        <input id="aiQuestion" type="text" placeholder="Ask all connected AIs at once">
+        <button id="aiAskAll">Ask everyone</button>
+      </div>
+      <div id="aiAnswers"></div>
+    </section>
+    <section id="fbPanel" class="panel" hidden>
+      <h2>📘 My Facebook</h2>
+      <p class="guideNote">Save the Facebook profile link once, then one click opens it.</p>
+      <div class="localRow">
+        <input id="fbLink" type="text" placeholder="https://www.facebook.com/your-profile" value="https://www.facebook.com/share/1AEYkeZQuK/?mibextid=wwXIfr">
+        <button id="fbSave">Save</button>
+        <button id="fbOpen">Open Facebook</button>
+      </div>
+    </section>
+    
+    <section id="looksPanel" class="panel" hidden><h2>🎨 Appearance — choose your AI face</h2>
+      <p class="guideNote">Pick any look to put it in front. The <b>Real AI Brain</b> is a living animated brain — not a photo. Eyes, mouth, brain and heartbeat keep moving on every look. Your choice is remembered.</p>
+      <h3>🎨 Themes — change all colours</h3>
+      <div id="themeGrid" class="themeGrid"></div>
+      <div class="row"><span id="themeStatus" class="connStatus idle"></span></div>
+      <h3>👤 Looks</h3>
+      <div id="lookGrid" class="lookGrid"></div>
+      <div class="row"><button id="lookReset" class="ghost">Back to Neural Humanoid</button><span id="lookStatus" class="connStatus idle"></span></div>
+    </section>
+        <section id="filePanel" class="panel" hidden><h2>📄 File Help — read &amp; explain documents</h2>
+      <p class="guideNote">Pick a text file or PDF from your laptop. I read it here and answer your question about it. The file stays on your laptop; only the text needed for your question is sent to your connected free AI.</p>
+      <div class="row"><button id="filePick">📂 Choose file (txt / md / csv / pdf)</button><span id="fileStatus" class="connStatus idle">No file chosen yet</span></div>
+      <div class="localRow"><input id="fileQuestion" type="text" placeholder="Ask about this file — or leave empty for a summary"><button id="fileAsk">Ask / Summarize</button></div>
+      <div id="fileAnswer" class="guideNote"></div>
+    </section>
+    <section id="historyPanel" class="panel" hidden><h2>💬 Chat History</h2>
+      <p class="guideNote">Your recent conversation with the assistant, saved only on this laptop.</p>
+      <ul id="historyList"></ul>
+      <div class="row"><button id="historyClear" class="ghost">🗑️ Clear chat history</button><span id="historyStatus" class="connStatus idle"></span></div>
+    </section>
+        <section id="lifePanel" class="panel" hidden><h2>🌦️ Weather · 📰 News · 🎵 Music</h2>
+      <div class="row"><input id="cityInput" placeholder="City (default Recklinghausen)" style="flex:1;min-width:180px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      <button id="weatherBtn">🌦️ Weather</button><button id="newsBtn">📰 News headlines</button><button id="briefBtn">☀️ Morning briefing</button></div>
+      <div id="lifeAnswer" class="guideNote">Weather is free (Open-Meteo, no key). News headlines are free RSS.</div>
+      <h3>🎵 Music</h3>
+      <div class="localRow"><input id="musicInput" type="text" placeholder="Song or artist — e.g. Arijit Singh"><button id="musicYt">▶️ Play on YouTube</button><button id="musicSp" class="ghost">Spotify search</button></div>
+      <h3>👁️ Screen understanding</h3>
+      <div class="row"><button id="explainBtn">👁️ Screen e ki ache? (explain my screen)</button><span class="connStatus idle">Wake the assistant first, then press — it looks and explains in your language.</span></div>
+    </section>
+    <section id="remindPanel" class="panel" hidden><h2>⏰ Reminders &amp; Alarms</h2>
+      <p class="guideNote">Set by voice: "10 minute pore mone koriye dao cha khete" — or here. At the time you get a Windows notification and a spoken reminder. Saved on this laptop.</p>
+      <div class="row"><input id="remText" placeholder="Reminder text" style="flex:2;min-width:200px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      <input id="remMins" type="number" min="1" value="10" style="width:90px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      <span>minutes</span><button id="remAdd">Set reminder</button></div>
+      <ul id="remList"></ul><div class="row"><span id="remStatus" class="connStatus idle"></span></div>
+    </section>
+    
+    <section id="translatePanel" class="panel" hidden><h2>🌍 Translator</h2>
+      <p class="guideNote">Translate between Bangla, Hindi, English and German. Say by voice: "Translate hello to Bangla".</p>
+      <div class="localRow"><input id="trInput" type="text" placeholder="Write text to translate"></div>
+      <div class="row"><label>From <select id="trFrom"><option>English</option><option>Bangla</option><option>Hindi</option><option>German</option></select></label>
+      <label>To <select id="trTo"><option>Bangla</option><option>English</option><option>Hindi</option><option>German</option></select></label>
+      <button id="trBtn">Translate</button><button id="trSpeak" class="ghost">🔊 Listen</button></div>
+      <div id="trAnswer" class="guideNote">Translation will appear here.</div>
+    </section>
+    <section id="notesPanel" class="panel" hidden><h2>📝 Notes &amp; To-do</h2>
+      <p class="guideNote">Saved on this laptop. Say by voice: "Add note buy milk" or "Add to-do call mother".</p>
+      <div class="localRow"><input id="noteInput" type="text" placeholder="Write a note or to-do"><button id="noteAdd">Add</button></div>
+      <ul id="noteList"></ul><div class="row"><span id="noteStatus" class="connStatus idle"></span></div>
+    </section>
+    <section id="prayerPanel" class="panel" hidden><h2>🕌 Prayer Times</h2>
+      <p class="guideNote">Free prayer times (Aladhan). Default city Recklinghausen.</p>
+      <div class="row"><input id="prayerCity" placeholder="City" value="Recklinghausen" style="flex:1;min-width:180px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      <button id="prayerBtn">🕌 Prayer times</button><button id="duaBtn" class="ghost">🤲 Daily dua</button></div>
+      <div id="prayerAnswer" class="guideNote">Press Prayer times.</div>
+    </section>
+    <section id="calcPanel" class="panel" hidden><h2>🧮 Calculator &amp; Currency</h2>
+      <div class="localRow"><input id="calcInput" type="text" placeholder="e.g. 125 + 75 * 2"><button id="calcBtn">= Calculate</button></div>
+      <div id="calcAnswer" class="guideNote">Answer will appear here.</div>
+      <h3>💱 Currency converter</h3>
+      <div class="row"><input id="curAmount" type="number" value="100" style="width:110px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      <select id="curFrom"><option>EUR</option><option>BDT</option><option>USD</option><option>INR</option></select><span>→</span>
+      <select id="curTo"><option>BDT</option><option>EUR</option><option>USD</option><option>INR</option></select>
+      <button id="curBtn">Convert</button></div>
+      <div id="curAnswer" class="guideNote">Live free rate when internet works.</div>
+    </section>
+    <section id="systemPanel" class="panel" hidden><h2>💻 System Info</h2>
+      <div class="row"><button id="sysBtn">💻 Battery / CPU / RAM / Disk</button></div>
+      <h3>📸 Screenshot &amp; 🎥 Screen Recording</h3>
+      <div class="row"><button id="shotBtn">📸 Screenshot now</button><button id="shotDelayBtn">⏱️ Screenshot in 3s</button>
+      <label class="toggle"><input type="checkbox" id="shotClip"> Also copy to clipboard</label></div>
+      <div class="row"><button id="recBtn">🔴 Start recording</button>
+      <label class="toggle"><input type="checkbox" id="recMic"> Include microphone</label>
+      <span id="recTimer" class="connStatus idle">Not recording</span></div>
+      <p class="guideNote">Screenshots save to Pictures/FoyezAI, recordings (webm video) to Videos/FoyezAI — folder opens after saving. Say by voice: "Screenshot nao", "Recording shuru koro", "Recording bondho koro".</p>
+      <div id="sysAnswer" class="guideNote">Press the button. Say by voice: "Battery koto?"</div>
+      <h3>📋 Clipboard tools</h3>
+      <div class="row"><button id="clipRead">🔊 Read clipboard aloud</button><button id="clipClear" class="ghost">🗑️ Clear clipboard</button><button id="clipHistClear" class="ghost">🗑️ Clear history</button></div>
+      <div id="clipAnswer" class="guideNote"></div>
+      <h3>📋 Clipboard history (last 20, this laptop only)</h3>
+      <p class="guideNote">Click an item to copy it again. Do not copy passwords while history is on — clear history after sensitive copying.</p>
+      <ul id="clipHistList"></ul>
+    </section>
+    <section id="funPanel" class="panel" hidden><h2>😂 Joke &amp; Story</h2>
+      <p class="guideNote">Family-friendly joke or short story, in Bangla, Hindi or English.</p>
+      <div class="row"><select id="funLang"><option>Bangla</option><option>English</option><option>Hindi</option></select>
+      <button id="jokeBtn">😂 Tell a joke</button><button id="storyBtn">📖 Tell a story</button></div>
+      <div id="funAnswer" class="guideNote">Press a button and listen.</div>
+    </section>
+    
+    <section id="voiceNotePanel" class="panel" hidden><h2>🎙️ Voice Notes</h2>
+      <p class="guideNote">Record your voice, save it on this laptop, play anytime.</p>
+      <div class="row"><button id="vnBtn">🔴 Record voice note</button><span id="vnTimer" class="connStatus idle">Not recording</span></div>
+      <ul id="vnList"></ul>
+    </section>
+    <section id="qrPanel" class="panel" hidden><h2>🔳 QR Code Generator</h2>
+      <p class="guideNote">Write text or a link — QR code is made on this laptop (local library, no internet).</p>
+      <div class="localRow"><input id="qrInput" type="text" placeholder="Text or https://link"><button id="qrBtn">Make QR</button><button id="qrSave" class="ghost">💾 Save image</button></div>
+      <div id="qrBox" style="text-align:center;padding:12px"></div><div id="qrStatus" class="guideNote"></div>
+    </section>
+    <section id="passPanel" class="panel" hidden><h2>🔐 Password Generator</h2>
+      <p class="guideNote">Strong random password made on this laptop. It is <b>never stored</b> — copy it to your password manager.</p>
+      <div class="row"><label>Length <input id="passLen" type="number" value="16" min="8" max="64" style="width:80px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff"></label>
+      <label class="toggle"><input type="checkbox" id="passSym" checked> Symbols</label>
+      <label class="toggle"><input type="checkbox" id="passNum" checked> Numbers</label>
+      <button id="passBtn">Generate</button><button id="passCopy" class="ghost">📋 Copy</button></div>
+      <div id="passAnswer" class="guideNote" style="font-family:monospace;font-size:18px;word-break:break-all">Press Generate.</div>
+    </section>
+    <section id="focusPanel" class="panel" hidden><h2>🍅 Focus / Pomodoro Timer</h2>
+      <div class="row"><label>Minutes <input id="focusMins" type="number" value="25" min="1" max="180" style="width:90px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff"></label>
+      <button id="focusBtn">▶️ Start focus</button><button id="focusPause" class="ghost">⏸️ Pause</button></div>
+      <div id="focusAnswer" class="guideNote" style="font-size:34px;text-align:center">25:00</div>
+    </section>
+    <section id="imagePanel" class="panel" hidden><h2>🎨 Design / Image Maker (free)</h2>
+      <p class="guideNote">Free image generation via Pollinations (free service, needs internet, quality varies). Say by voice: "Drone model design banao" or "Make an image of a cat in Dhaka". The design shows here and saves in Pictures/FoyezAI. Sending to a client always asks you first — never automatic.</p>
+      <div class="localRow"><input id="imgInput" type="text" placeholder="Describe the image — e.g. a cute cat in a garden"><button id="imgBtn">🖼️ Make image</button><button id="imgSave" class="ghost">💾 Save image</button></div>
+      <div style="text-align:center"><img id="imgOut" alt="" style="max-width:100%;border-radius:14px"></div>
+      <div id="imgStatus" class="guideNote"></div>
+      <div class="row"><button id="designSendTg" class="ghost">📱 Send design to Telegram</button><button id="designSendMail" class="ghost">✉️ Email design to client</button><button id="designFolder" class="ghost">📂 Open design folder</button></div>
+      <p class="guideNote">Send buttons ask for your confirmation first. Telegram sends to your paired chat; email opens a draft you check and send yourself with the saved file attached.</p>
+    </section>
+    <section id="emailWriterPanel" class="panel" hidden><h2>✉️ Email Writer</h2>
+      <p class="guideNote">Write in Bangla what you want to say — get a polished German or English email draft. <b>It never sends by itself</b> — you copy, check, and send.</p>
+      <div class="localRow"><input id="ewInput" type="text" placeholder="Banglay likho ki bolte chao — e.g. boss ke chhuti chai"></div>
+      <div class="row"><select id="ewLang"><option>German</option><option>English</option></select>
+      <button id="ewBtn">✉️ Write email draft</button><button id="ewCopy" class="ghost">📋 Copy draft</button></div>
+      <div id="ewAnswer" class="guideNote" style="white-space:pre-wrap">Draft will appear here.</div>
+    </section>
+    
+    <section id="germanPanel" class="panel" hidden><h2>🇩🇪 German Learning</h2>
+      <p class="guideNote">One word/phrase every day, with pronunciation. Slowly, step by step.</p>
+      <div id="germanWord" class="guideNote" style="font-size:22px;text-align:center">Press Daily word.</div>
+      <div class="row"><button id="germanBtn">📚 Daily word</button><button id="germanSay" class="ghost">🔊 Pronunciation</button><button id="germanQuiz" class="ghost">❓ Quiz me</button></div>
+      <div id="germanQuizBox" class="guideNote"></div>
+    </section>
+    <section id="recipePanel" class="panel" hidden><h2>🍳 Recipe Helper (halal-aware)</h2>
+      <p class="guideNote">Write a dish name or ingredients you have. No pork, no alcohol, no non-vegetarian gelatin.</p>
+      <div class="localRow"><input id="recipeInput" type="text" placeholder="e.g. chicken, rice, onion — or: beef bhuna"><button id="recipeBtn">🍳 Give recipe</button></div>
+      <div id="recipeAnswer" class="guideNote" style="white-space:pre-wrap">Recipe will appear here.</div>
+    </section>
+    <section id="shopPanel" class="panel" hidden><h2>🛒 Shopping List</h2>
+      <p class="guideNote">Saved on this laptop. Say by voice: "Add milk to shopping list".</p>
+      <div class="localRow"><input id="shopInput" type="text" placeholder="e.g. milk, eggs, rice"><button id="shopAdd">Add</button></div>
+      <ul id="shopList"></ul>
+    </section>
+    <section id="trainPanel" class="panel" hidden><h2>🚆 Train / Bus Times</h2>
+      <p class="guideNote">Opens the official DB Navigator website in your browser with from/to filled in. This is a browser route, not a direct connection — check live times there.</p>
+      <div class="row"><input id="trainFrom" placeholder="From" value="Recklinghausen Hbf" style="flex:1;min-width:170px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      <input id="trainTo" placeholder="To — e.g. Dortmund Hbf" style="flex:1;min-width:170px;padding:11px;border-radius:10px;border:1px solid #355;background:#0a1220;color:#fff">
+      <button id="trainBtn">🚆 Search trains</button></div>
+      <div id="trainStatus" class="guideNote"></div>
+    </section>
+    <section id="finderPanel" class="panel" hidden><h2>🔎 File Finder</h2>
+      <p class="guideNote">Search Documents, Downloads, Pictures, Videos and Desktop by file name. It only finds and opens the location — it never deletes.</p>
+      <div class="localRow"><input id="findInput" type="text" placeholder="Part of file name"><button id="findBtn">🔎 Find</button></div>
+      <div id="findStatus" class="guideNote"></div><ul id="findList"></ul>
+    </section>
+    <section id="videoSavePanel" class="panel" hidden><h2>💾 Video Save (own / legal videos only)</h2>
+      <p class="guideNote">Paste a <b>direct video file link</b> (.mp4 / .webm / .mov) for a video you own or have rights to save. It saves to Videos/FoyezAI. YouTube/social-media ripping is not supported.</p>
+      <div class="localRow"><input id="vsInput" type="text" placeholder="https://example.com/my-video.mp4"><button id="vsBtn">💾 Save video</button></div>
+      <div id="vsStatus" class="guideNote"></div>
+    </section>
+    
+    <section id="phonePanel" class="panel" hidden><h2>📱 Phone / Cloud Companion</h2>
+      <p class="guideNote"><b>✅ Works even if laptop is OFF:</b> phone chat, translator, weather, news and notes run in the cloud / on your phone with your own free key (saved only on the phone).</p>
+      <p class="guideNote"><b>💻 Needs laptop ON:</b> clicking, typing, opening laptop apps, screen control and Telegram remote commands need this laptop switched on with the app running. Nothing can control a switched-off laptop.</p>
+      <p class="guideNote"><b>📱 Phone voice:</b> the companion page has a big mic button — speak Bangla, hear the answer, and send laptop commands via Telegram. <b>Honest limit:</b> an iPhone cannot be fully controlled by this app (Apple blocks clicking/typing inside other iPhone apps).</p><p class="guideNote">Scan this QR with your phone camera to open the website, then open the Phone Companion from there — or press the button to preview it here.</p>
+      <div id="phoneQr" style="text-align:center;padding:10px"></div>
+      <div class="row"><button id="companionBtn">📱 Open Phone Companion</button><span id="phoneStatus" class="connStatus idle"></span></div>
+      <h3>📱 Telegram remote</h3>
+      <p class="guideNote" id="phoneTgStatus">Telegram status loads here. Connect it in Connection panel.</p>
+    </section>
+    <section id="aiToolsPanel" class="panel" hidden>
+      <h2>🤖 AI Tools — free AI websites</h2>
+      <p class="guideNote">Click a tool and its official website opens in your browser. All of these have a <b>free tier</b> — free limits/credits can change, and some ask you to sign in. <b>Never give a card</b> for a free plan. This opens the website; it is not a direct connection inside this app.</p>
+      <h3>💬 AI Chat</h3>
+      <div class="keySites">
+        <button data-site="geminichat">⭐ Gemini — free</button>
+        <button data-site="chatgpt">ChatGPT — free tier</button>
+        <button data-site="claude">Claude — free tier</button>
+        <button data-site="deepseek">DeepSeek — free</button>
+        <button data-site="perplexity">Perplexity — free tier</button>
+        <button data-site="poe">Poe — free tier</button>
+        <button data-site="copilot">Copilot — free</button>
+        <button data-site="mistralchat">Mistral Chat — free tier</button>
+        <button data-site="hfchat">Hugging Face Chat — free</button>
+        <button data-site="groqchat">Groq — free API</button>
+        <button data-site="openrouterchat">OpenRouter — free models</button>
+        <button data-site="cerebras">Cerebras — free API</button>
+      </div>
+      <h3>🎬 AI Video (free credits)</h3>
+      <div class="keySites">
+        <button data-site="kling">Kling — free credits</button>
+        <button data-site="pixverse">PixVerse — free credits</button>
+        <button data-site="hailuo">Hailuo — free credits</button>
+        <button data-site="runway">Runway — free tier</button>
+        <button data-site="pika">Pika — free tier</button>
+        <button data-site="luma">Luma Dream Machine — free tier</button>
+        <button data-site="vidnoz">Vidnoz — free tier</button>
+        <button data-site="viggle">Viggle — free tier</button>
+        <button data-site="dreamina">Dreamina — free credits</button>
+        <button data-site="flow">Google Flow — free tier</button>
+        <button data-site="opusclip">OpusClip — free tier</button>
+      </div>
+      <h3>🖼️ Image, Design &amp; Slides</h3>
+      <div class="keySites">
+        <button data-site="leonardo">Leonardo — free tokens</button>
+        <button data-site="canva">Canva — free tier</button>
+        <button data-site="gamma">Gamma Slides — free tier</button>
+        <button data-site="napkin">Napkin AI — free tier</button>
+        <button data-site="removebg">Remove.bg — free preview</button>
+        <button data-site="photopea">Photopea — free</button>
+      </div>
+      <h3>🎙️ Voice &amp; Build Apps</h3>
+      <div class="keySites">
+        <button data-site="elevenlabs">ElevenLabs Voice — free tier</button>
+        <button data-site="replit">Replit — free tier</button>
+        <button data-site="bolt">Bolt.new — free tier</button>
+        <button data-site="lovable">Lovable — free tier</button>
+      </div>
+      <p class="guideNote">Tip: say "open AI tools" — or click any button. If a site asks for payment to continue, close it and use another free one.</p>
+    </section>
+    <section id="aboutPanel" class="panel" hidden>
+      <h2>ℹ About Foyez AI Voice Assistant</h2>
+      <p><b>Version 6.0.0</b> — a free voice assistant for Windows. Talk to your PC: ask questions, dictate text, and control everyday tasks by voice, with a visible glowing cursor that shows exactly where it clicks.</p>
+      <p><b>Light and fast:</b> runs smoothly even on a low-quality PC. The heavy AI work happens in the cloud, so your PC stays fast.</p>
+      <p><b>Created by Foyez Ahmed</b>, a Bangladeshi builder living in Germany.</p>
+      <p><b>Website:</b> <a href="https://muse.ai/s/foyez-ai-voice-assistant-xnxf6xxxq67xg6xlp/RA7RjOepD_LLZgke8AIwXbKGXui1qG8g16Q_uHY5l24" style="color:#67e8f9">Foyez AI Voice Assistant website</a></p>
+      <div class="row"><button id="aboutWebsite">🌐 Open Website</button></div>
+      <p class="guideNote">Inspired by SkyDive — built free for Windows so everyone can use voice control. This app is an independent project by Foyez Ahmed and is not made or endorsed by SkyDive.</p>
+      <p class="guideNote">Input technique inspired by Opensky (MIT License, github.com/saadkamal/opensky).</p>
+    </section>
+    <section id="keyGuide" class="panel" hidden>
+      <h2>🔑 Where to get free API keys</h2>
+      <p class="guideNote">This app runs on the <b>Gemini key</b>. The others work as backup AI in Plugins / Connect — keep your keys private, never send them to anyone.</p>
+      <ol class="steps">
+        <li>Click the <b>Gemini</b> button below and sign in with your Google account</li>
+        <li>Click <b>Create API key</b> and name it <b>Foyez AI Voice Assistant</b></li>
+        <li>Copy the key, click the sleeping face above, paste it, then <b>Save and wake up</b></li>
+        <li>When the free limit ends the app stops — no money is charged. Make a new key and add it again</li>
+      </ol>
+      <div class="keySites">
+        <button data-site="gemini">⭐ Gemini (needed now)</button>
+        <button data-site="groq">Groq</button>
+        <button data-site="openrouter">OpenRouter</button>
+        <button data-site="cerebras">Cerebras</button>
+        <button data-site="mistral">Mistral</button>
+        <button data-site="huggingface">Hugging Face</button>
+        <button data-site="nvidia">NVIDIA</button>
+        <button data-site="cohere">Cohere</button>
+        <button data-site="sambanova">SambaNova</button>
+        <button data-site="zai">Z.AI</button>
+      </div>
+      <p class="guideNote">Same rule everywhere: create account → API Keys page → Create key → copy and keep it private. If a card is asked, stop — never give a card.</p>
+    </section>
+    <p class="hint">After waking, just speak. With Full control on, it can see the screen, click, type and scroll. It will never delete, send, buy, or use passwords or banking.</p>
+  </main>
+  <section class="logPanel"><h2>Task list</h2><ul id="log"></ul></section>
+</div>
+<div id="busy" hidden><div class="card"><div class="spinner"></div><p id="busyText">Working…</p></div></div>
+<div id="approve" hidden>
+  <div class="card">
+    <h2>Allow this?</h2>
+    <p id="approveText"></p>
+    <button id="approveYes">Yes, do it</button>
+    <button id="approveNo" class="ghost">No</button>
+  </div>
+</div>
+<script src="qrcode-lib.js"></script>
+<script src="health.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>
