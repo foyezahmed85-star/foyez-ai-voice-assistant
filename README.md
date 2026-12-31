@@ -12,6 +12,8 @@ even on a low-quality PC, because the heavy AI work happens in the cloud.
 
 🌐 **Website:** https://muse.ai/s/foyez-ai-voice-assistant-xnxf6xxxq67xg6xlp/RA7RjOepD_LLZgke8AIwXbKGXui1qG8g16Q_uHY5l24
 
+📢 **Telegram Channel:** https://t.me/foyezappsai · 💬 **Telegram Community:** https://t.me/foyezappsaicommunity
+
 ## What it does
 
 - 🎙️ **Live voice conversation** — speak naturally (Bangla, Hindi, English
