@@ -1,99 +1,1153 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Foyez AI Voice Assistant — Free Voice Control for Windows</title>
-<meta name="description" content="Talk to your Windows PC. Foyez AI Voice Assistant listens, answers, types and clicks for you — free, and it runs even on a low-quality PC. Created by Foyez Ahmed.">
-<link rel="icon" href="icon.png">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Foyez AI Voice Assistant — a Windows voice AI that listens in Bangla, Hindi, English and 50+ languages, sees your screen, and acts with a glowing cursor." />
+<link rel="icon" href="data:," />
+<title>Foyez AI Voice Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050b16;--card:#0b1830;--line:#1d3a5f;--text:#e6f4ff;--muted:#9fc3e8;--cyan:#67e8f9;--accent:#22d3ee}
-*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:radial-gradient(1000px 600px at 50% -10%,#0e2a4d,var(--bg));color:var(--text)}
-.wrap{max-width:1020px;margin:0 auto;padding:24px 20px 60px}
-nav{display:flex;align-items:center;gap:14px;padding:10px 0}
-nav img{width:52px;height:52px;border-radius:14px}
-nav b{font-size:19px}nav span{color:var(--cyan)}
-nav a{margin-left:auto;color:var(--muted);text-decoration:none}
-.hero{text-align:center;padding:44px 0 10px}
-.hero h1{font-size:clamp(30px,5vw,52px);margin:0 0 12px}
-.hero h1 span{color:var(--cyan)}
-.hero p{color:var(--muted);font-size:18px;max-width:680px;margin:0 auto 26px;line-height:1.6}
-.btn{display:inline-block;background:linear-gradient(90deg,#06b6d4,#818cf8);color:#04121f;font-weight:800;
- padding:15px 30px;border-radius:999px;text-decoration:none;font-size:17px}
-.btn.ghost{background:transparent;color:var(--cyan);border:1px solid var(--line);margin-left:10px}
-.shot{width:100%;border:1px solid var(--line);border-radius:18px;margin:34px 0 8px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:26px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.card h3{margin:0 0 8px}.card p{color:var(--muted);line-height:1.6;margin:0}
-h2{font-size:30px;margin:52px 0 6px}h2 span{color:var(--cyan)}
-ol.steps{line-height:1.9;color:var(--muted);font-size:16.5px}ol.steps b{color:var(--text)}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-.shots img{width:100%;border:1px solid var(--line);border-radius:14px}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
-summary{cursor:pointer;font-weight:700}details p{color:var(--muted);line-height:1.65}
-footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);line-height:1.7;font-size:14.5px}
-footer a{color:var(--cyan)}
+  :root{
+    --bg:#020813; --bg2:#04101f; --panel:rgba(10,30,52,.62); --panel2:rgba(13,42,70,.55);
+    --line:rgba(56,189,248,.22); --line2:rgba(56,189,248,.42);
+    --ink:#eaf6ff; --muted:#9fc3dd; --faint:#6d93ad;
+    --cyan:#22d3ee; --blue:#38bdf8; --rose:#fb7185; --violet:#a78bfa; --green:#34d399; --amber:#fbbf24;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(900px 600px at 85% -5%, rgba(14,116,233,.28), transparent 60%),
+      radial-gradient(800px 560px at -10% 30%, rgba(34,211,238,.14), transparent 60%),
+      radial-gradient(700px 500px at 110% 78%, rgba(124,58,237,.16), transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2) 45%,var(--bg));
+    color:var(--ink); font-family:"Sora",system-ui,sans-serif; line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  body::before{content:""; position:fixed; inset:0; pointer-events:none; opacity:.5;
+    background-image:linear-gradient(rgba(56,189,248,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.045) 1px,transparent 1px);
+    background-size:44px 44px; mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);}
+  ::selection{background:rgba(34,211,238,.4)}
+  a{color:var(--cyan)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px;position:relative}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  a.btn, .nav a{display:inline-flex;align-items:center;min-height:44px}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(2,10,22,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:18px;padding:10px 22px;max-width:1180px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-family:"Orbitron",sans-serif;font-weight:900;letter-spacing:.06em;font-size:.95rem}
+  .brand .orb{width:34px;height:34px;border-radius:50%;flex:none;position:relative;
+    background:radial-gradient(circle at 38% 34%,#bff3ff,#22d3ee 42%,#0369a1 78%);
+    box-shadow:0 0 18px rgba(34,211,238,.85),0 0 42px rgba(34,211,238,.35);animation:orbPulse 2.6s ease-in-out infinite}
+  .brand .orb::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed rgba(34,211,238,.55);animation:spin 14s linear infinite}
+  .brand small{display:block;font-family:"JetBrains Mono",monospace;font-weight:400;font-size:.58rem;letter-spacing:.32em;color:var(--cyan)}
+  .nav-links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600;padding:8px 13px;border-radius:999px}
+  .nav-links a:hover{color:var(--ink);background:rgba(34,211,238,.1)}
+  .nav-links a.cta{color:#03202e;background:linear-gradient(120deg,var(--cyan),var(--blue));box-shadow:0 0 22px rgba(34,211,238,.45)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes orbPulse{0%,100%{box-shadow:0 0 14px rgba(34,211,238,.7),0 0 36px rgba(34,211,238,.3)}50%{box-shadow:0 0 24px rgba(34,211,238,1),0 0 56px rgba(34,211,238,.5)}}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center;padding:52px 0 30px}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.3em;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:34px;height:1px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+  h1{font-family:"Orbitron",sans-serif;font-weight:900;font-size:clamp(2.1rem,5.4vw,3.7rem);line-height:1.12;margin:16px 0 18px;letter-spacing:.01em}
+  h1 .glow{color:var(--cyan);text-shadow:0 0 26px rgba(34,211,238,.75)}
+  .lede{font-size:clamp(1.02rem,1.6vw,1.18rem);color:var(--muted);max-width:34em;margin:0 0 26px}
+  .lede strong{color:var(--ink)}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+  .btn{text-decoration:none;font-weight:700;border-radius:999px;padding:12px 26px;font-size:1rem;transition:transform .18s,box-shadow .18s}
+  .btn-primary{color:#03202e;background:linear-gradient(120deg,#67e8f9,var(--cyan) 45%,var(--blue));box-shadow:0 0 30px rgba(34,211,238,.5)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 44px rgba(34,211,238,.75)}
+  .btn-ghost{color:var(--ink);border:1px solid var(--line2);background:rgba(34,211,238,.06)}
+  .btn-ghost:hover{background:rgba(34,211,238,.14)}
+  .hero-points{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:0;padding:0}
+  .hero-points li{font-size:.85rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:rgba(8,28,48,.5)}
+  .hero-points li b{color:var(--cyan);font-weight:700}
+
+  .stage{position:relative;border:1px solid var(--line2);border-radius:26px;overflow:hidden;
+    background:radial-gradient(520px 420px at 50% 34%,rgba(14,116,233,.32),transparent 68%),linear-gradient(180deg,rgba(6,24,44,.9),rgba(3,14,28,.94));
+    box-shadow:0 0 0 1px rgba(34,211,238,.08),0 30px 80px rgba(0,0,0,.55),0 0 70px rgba(34,211,238,.14) inset}
+  .stage canvas{display:block;width:100%;height:auto;aspect-ratio:4/4.25}
+  .hud{position:absolute;font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.14em;color:var(--muted);
+    background:rgba(3,16,30,.66);border:1px solid var(--line);border-radius:10px;padding:7px 11px;backdrop-filter:blur(6px)}
+  .hud b{color:var(--cyan)}
+  .hud-status{top:14px;left:14px;display:flex;align-items:center;gap:8px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.6s ease-in-out infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+  .hud-heart{top:14px;right:14px;color:#fda4af}
+  .hud-heart b{color:var(--rose)}
+  .bubble{position:relative;margin:0 14px 14px;background:rgba(3,18,34,.82);border:1px solid var(--line2);
+    border-radius:16px;padding:13px 16px;backdrop-filter:blur(8px);font-size:.95rem;min-height:58px;display:flex;align-items:center;gap:12px}
+  .bubble .who{font-family:"Orbitron",sans-serif;font-size:.66rem;letter-spacing:.22em;color:var(--cyan);flex:none}
+  .bubble p{margin:0;color:var(--ink)}
+  .eq{display:none;gap:3px;align-items:flex-end;height:20px;flex:none;margin-left:auto}
+  .eq i{width:4px;background:var(--cyan);border-radius:2px;box-shadow:0 0 8px var(--cyan);animation:eq .7s ease-in-out infinite}
+  .eq i:nth-child(2){animation-delay:.12s}.eq i:nth-child(3){animation-delay:.24s}.eq i:nth-child(4){animation-delay:.36s}.eq i:nth-child(5){animation-delay:.48s}
+  .speaking .eq{display:flex}
+  @keyframes eq{0%,100%{height:6px}50%{height:20px}}
+
+  .try{margin:6px 0 8px;text-align:center}
+  .try p{font-family:"JetBrains Mono",monospace;font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);margin:0 0 13px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .chip{background:rgba(10,34,58,.7);border:1px solid var(--line2);color:var(--ink);border-radius:999px;padding:10px 19px;font-weight:600;font-size:.94rem;transition:all .18s}
+  .chip:hover,.chip:focus-visible{border-color:var(--cyan);box-shadow:0 0 20px rgba(34,211,238,.45);transform:translateY(-1px)}
+  .chip span{color:var(--cyan);margin-right:7px}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0 8px}
+  .sec-head{max-width:44em;margin-bottom:34px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-head.center .kicker{justify-content:center}
+  .sec-head.center .kicker::after{content:"";width:34px;height:1px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+  h2{font-family:"Orbitron",sans-serif;font-weight:800;font-size:clamp(1.55rem,3.4vw,2.35rem);line-height:1.2;margin:13px 0 12px}
+  .sec-head p{color:var(--muted);margin:0;font-size:1.03rem}
+
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--accent,var(--cyan)),transparent);opacity:.75}
+  .card h3{margin:14px 0 8px;font-size:1.08rem;line-height:1.35}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .card.wide{grid-column:span 2}
+  .icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--accent,var(--cyan));
+    background:rgba(34,211,238,.08);border:1px solid var(--line);box-shadow:0 0 18px rgba(34,211,238,.14) inset}
+  .icon svg{width:26px;height:26px}
+  .langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .langs span{font-weight:700;font-size:.88rem;border:1px solid var(--line2);border-radius:999px;padding:6px 14px;color:var(--ink);background:rgba(34,211,238,.07)}
+  .langs span.more{color:var(--cyan)}
+
+  /* mini desktop demo inside card */
+  .desktop{margin-top:18px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(160deg,#0a2a4a,#051a30);height:150px;position:relative;overflow:hidden}
+  .desktop .bar{height:26px;background:rgba(3,16,30,.8);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 11px}
+  .desktop .bar i{width:9px;height:9px;border-radius:50%;background:#164e63}
+  .desktop .bar i:first-child{background:#0e7490}
+  .win{position:absolute;left:16px;top:42px;width:118px;border:1px solid var(--line2);border-radius:9px;background:rgba(8,34,58,.9);padding:9px 11px;font-size:.72rem;color:var(--muted)}
+  .win b{display:block;color:var(--ink);font-size:.78rem;margin-bottom:5px}
+  .win .row{display:flex;justify-content:space-between;align-items:center;padding:3px 0}
+  .toggle{width:26px;height:14px;border-radius:999px;background:#164e63;position:relative;flex:none}
+  .toggle::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#a5f3fc;animation:toggleOn 5s ease-in-out infinite}
+  @keyframes toggleOn{0%,38%{left:2px;background:#a5f3fc}52%,88%{left:14px;background:var(--cyan);box-shadow:0 0 9px var(--cyan)}100%{left:2px}}
+  .cursor{position:absolute;width:22px;height:22px;z-index:3;filter:drop-shadow(0 0 7px var(--cyan));animation:cursorMove 5s ease-in-out infinite}
+  .cursor svg{width:100%;height:100%}
+  .click-ring{position:absolute;width:14px;height:14px;border:2px solid var(--cyan);border-radius:50%;z-index:2;animation:clickRing 5s ease-out infinite}
+  @keyframes cursorMove{
+    0%{left:78%;top:78%} 30%{left:44%;top:52%} 42%{left:44%;top:52%}
+    58%{left:66%;top:30%} 72%{left:66%;top:30%} 100%{left:78%;top:78%}}
+  @keyframes clickRing{
+    0%,34%{left:45%;top:53%;transform:scale(.4);opacity:0}
+    42%{opacity:1} 54%{transform:scale(2.6);opacity:0}
+    64%{left:67%;top:31%;transform:scale(.4);opacity:0}
+    72%{opacity:1} 84%{transform:scale(2.6);opacity:0} 100%{opacity:0}}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;position:relative}
+  .step .num{font-family:"Orbitron",sans-serif;font-weight:900;font-size:2rem;color:transparent;-webkit-text-stroke:1.5px var(--cyan);text-shadow:0 0 24px rgba(34,211,238,.35)}
+  .step h3{margin:10px 0 8px;font-size:1.1rem}
+  .step p{margin:0;color:var(--muted);font-size:.95rem}
+  .step .say{margin-top:15px;font-family:"JetBrains Mono",monospace;font-size:.83rem;color:var(--cyan);background:rgba(34,211,238,.07);border:1px solid var(--line);border-radius:11px;padding:10px 13px}
+
+  /* providers */
+  .providers{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:6px 0 22px}
+  .provider{font-family:"Orbitron",sans-serif;font-weight:700;letter-spacing:.05em;font-size:.95rem;padding:14px 24px;border-radius:16px;
+    border:1px solid var(--line2);background:linear-gradient(160deg,rgba(13,48,80,.75),rgba(6,24,44,.75));box-shadow:0 0 22px rgba(34,211,238,.1)}
+  .provider small{display:block;font-family:"JetBrains Mono",monospace;font-weight:400;font-size:.64rem;letter-spacing:.24em;color:var(--green);margin-top:3px;text-align:center}
+  .keynote{display:flex;gap:14px;align-items:flex-start;max-width:760px;margin:0 auto;background:rgba(52,211,153,.07);
+    border:1px solid rgba(52,211,153,.35);border-radius:16px;padding:18px 20px;color:var(--muted);font-size:.97rem}
+  .keynote svg{width:26px;height:26px;color:var(--green);flex:none;margin-top:2px}
+  .keynote b{color:var(--ink)}
+
+  /* spec + download */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+  .spec{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .spec h3,.download h3{font-family:"Orbitron",sans-serif;font-size:1.25rem;margin:0 0 14px}
+  .spec table{width:100%;border-collapse:collapse;font-size:.96rem}
+  .spec td{padding:11px 2px;border-bottom:1px solid rgba(56,189,248,.13);color:var(--muted);vertical-align:top}
+  .spec td:first-child{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);width:38%;padding-right:14px}
+  .spec td b{color:var(--ink)}
+  .spec tr:last-child td{border-bottom:none}
+  .download{border-radius:var(--radius);padding:28px;position:relative;overflow:hidden;
+    background:radial-gradient(420px 260px at 85% 0%,rgba(34,211,238,.32),transparent 65%),linear-gradient(160deg,#0a3358,#04182e);
+    border:1px solid var(--line2);box-shadow:0 0 50px rgba(34,211,238,.16)}
+  .download p{color:var(--muted);margin:0 0 14px}
+  .download p b{color:var(--ink)}
+  .dl-badge{display:inline-flex;align-items:center;gap:9px;font-family:"JetBrains Mono",monospace;font-size:.74rem;letter-spacing:.2em;
+    color:var(--amber);border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);border-radius:999px;padding:7px 14px;margin-bottom:16px}
+  .dl-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .fineprint{font-size:.86rem;color:var(--faint);margin-top:16px}
+
+  /* creator */
+  .creator{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:linear-gradient(150deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:26px;padding:32px}
+  .avatar{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;
+    font-family:"Orbitron",sans-serif;font-weight:900;font-size:1.55rem;line-height:1;color:#03202e;
+    background:radial-gradient(circle at 36% 30%,#cffafe,#22d3ee 48%,#0369a1 90%);box-shadow:0 0 36px rgba(34,211,238,.55)}
+  .avatar::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(34,211,238,.5);animation:spin 18s linear infinite}
+  .creator h3{font-family:"Orbitron",sans-serif;font-size:1.45rem;margin:0 0 6px}
+  .creator p{margin:0;color:var(--muted);max-width:36em}
+  .creator p b{color:var(--ink)}
+  .creator-links{display:flex;flex-direction:column;gap:11px}
+  .creator-links a{text-decoration:none;font-weight:700;border-radius:999px;padding:11px 22px;text-align:center;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+  .link-fb{color:#fff;background:linear-gradient(120deg,#1877f2,#0d5fd6);box-shadow:0 0 24px rgba(24,119,242,.4)}
+  .link-mail{color:var(--ink);border:1px solid var(--line2);background:rgba(34,211,238,.06)}
+
+  footer{margin-top:76px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);font-size:.9rem}
+  .foot{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}
+  .foot .brand{font-size:.82rem}
+  .foot a{color:var(--muted);text-decoration:none;padding:8px 2px;display:inline-flex;min-height:36px;align-items:center}
+  .foot a:hover{color:var(--cyan)}
+
+  /* ---------- look picker ---------- */
+  .looks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 14px 14px}
+  .looks .looks-label{font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.22em;color:var(--faint);text-transform:uppercase;margin-right:2px}
+  .look-btn{background:rgba(10,34,58,.7);border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.84rem;min-height:40px}
+  .look-btn[aria-pressed="true"]{color:#03202e;background:linear-gradient(120deg,var(--cyan),var(--blue));box-shadow:0 0 18px rgba(34,211,238,.5);border-color:transparent}
+  .look-upload{display:inline-flex;align-items:center;min-height:40px;border:1px dashed var(--line2);color:var(--cyan);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.84rem;cursor:pointer}
+  .look-upload input{position:absolute;opacity:0;width:1px;height:1px}
+  .stage[data-look="2"] canvas{filter:hue-rotate(58deg) saturate(1.15)}
+  .stage[data-look="3"] canvas{filter:hue-rotate(-62deg) saturate(1.1)}
+  .stage[data-look="4"] canvas{filter:hue-rotate(148deg) saturate(1.2)}
+  .custom-photo{position:absolute;top:52px;right:14px;width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid var(--cyan);box-shadow:0 0 26px rgba(34,211,238,.65);display:none;animation:photoBob 2.4s ease-in-out infinite}
+  .custom-photo.show{display:block}
+  @keyframes photoBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.03)}}
+
+  /* ---------- app preview with side menu ---------- */
+  .app-shell{display:grid;grid-template-columns:210px 1fr;border:1px solid var(--line2);border-radius:24px;overflow:hidden;background:linear-gradient(160deg,rgba(8,32,56,.9),rgba(3,15,29,.95));box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 60px rgba(34,211,238,.12)}
+  .side-menu{border-right:1px solid var(--line);padding:18px 14px;background:rgba(2,12,24,.55)}
+  .side-menu .side-title{font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.26em;color:var(--faint);text-transform:uppercase;margin:2px 8px 12px}
+  .side-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--muted);border-radius:13px;padding:11px 12px;font-weight:700;font-size:.95rem;margin-bottom:5px}
+  .side-item svg{width:20px;height:20px;flex:none;color:var(--cyan)}
+  .side-item:hover{background:rgba(34,211,238,.08);color:var(--ink)}
+  .side-item[aria-selected="true"]{background:rgba(34,211,238,.13);border-color:var(--line2);color:var(--ink);box-shadow:0 0 18px rgba(34,211,238,.18)}
+  .side-item .badge{margin-left:auto;font-size:.68rem;font-weight:800;color:#03202e;background:var(--amber);border-radius:999px;padding:2px 8px}
+  .app-panel{padding:28px;min-height:340px}
+  .app-panel h3{font-family:"Orbitron",sans-serif;font-size:1.3rem;margin:0 0 10px}
+  .app-panel p{color:var(--muted);margin:0 0 16px;max-width:38em}
+  .app-panel p b{color:var(--ink)}
+  .panel-view{display:none}
+  .panel-view.active{display:block}
+  .perm-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:rgba(10,34,58,.45);margin-bottom:12px}
+  .perm-row .perm-text b{display:block;color:var(--ink)}
+  .perm-row .perm-text span{color:var(--muted);font-size:.92rem}
+  .switch{width:62px;height:34px;border-radius:999px;border:1px solid var(--line2);background:#12324e;position:relative;flex:none;padding:0}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#a5f3fc;transition:left .2s,background .2s}
+  .switch[aria-checked="true"]{background:rgba(52,211,153,.35);border-color:var(--green)}
+  .switch[aria-checked="true"]::after{left:31px;background:var(--green);box-shadow:0 0 14px var(--green)}
+  .plugin-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .plugin-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:9px 16px;font-weight:700;font-size:.9rem;background:rgba(34,211,238,.06)}
+  .plugin-chip i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+  .plugin-chip.custom i{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+  .add-plugin{display:flex;flex-wrap:wrap;gap:10px}
+  .add-plugin input{flex:1 1 220px;min-height:48px;border-radius:999px;border:1px solid var(--line2);background:rgba(2,14,26,.7);color:var(--ink);padding:10px 19px;font:inherit}
+  .add-plugin input::placeholder{color:var(--faint)}
+  .ping-line{display:flex;align-items:center;gap:12px;font-family:"JetBrains Mono",monospace;font-size:.9rem;color:var(--muted);border:1px solid var(--line);border-radius:14px;padding:14px 17px;background:rgba(2,14,26,.55);margin-bottom:14px;min-height:54px}
+  .ping-dot{width:11px;height:11px;border-radius:50%;background:var(--faint);flex:none}
+  .ping-dot.live{background:var(--green);box-shadow:0 0 12px var(--green);animation:blink 1s ease-in-out infinite}
+  .mail-note{display:flex;gap:13px;align-items:flex-start;border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.07);border-radius:16px;padding:16px 18px;color:var(--muted)}
+  .mail-note b{color:var(--ink)}
+  .about-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .about-list li{display:flex;flex-wrap:wrap;gap:4px 16px;padding:11px 2px;border-bottom:1px solid rgba(56,189,248,.13);color:var(--muted)}
+  .about-list li:last-child{border-bottom:none}
+  .about-list b{color:var(--ink);min-width:150px}
+  @media (max-width:720px){
+    .app-shell{grid-template-columns:1fr}
+    .side-menu{border-right:none;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding:14px}
+    .side-menu .side-title{width:100%}
+    .side-item{width:auto;margin-bottom:0;padding:9px 13px;font-size:.88rem}
+    .app-panel{padding:22px 18px}
+    .custom-photo{width:70px;height:70px}
+  }
+
+  @media (max-width:920px){
+    .hero{grid-template-columns:1fr;padding-top:36px;gap:28px}
+    .bento{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .creator{grid-template-columns:1fr;text-align:center;justify-items:center}
+    .creator p{margin:0 auto}
+    .creator-links{flex-direction:row;flex-wrap:wrap;justify-content:center}
+    .nav-links a:not(.cta){display:none}
+  }
+  @media (max-width:560px){
+    .bento{grid-template-columns:1fr}
+    .card.wide{grid-column:span 1}
+    .bubble{font-size:.88rem}
+    .hud{font-size:.64rem;padding:6px 9px}
+    .creator{padding:26px 20px}
+    .spec,.download{padding:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav><img src="icon.png" alt="Foyez AI Voice Assistant logo"><b>Foyez AI <span>Voice Assistant</span></b>
-<a href="https://github.com/foyezahmed85-star/foyez-ai-voice-assistant">GitHub</a></nav>
 
-<section class="hero">
-<h1>Talk to your PC.<br>It <span>listens, answers, types &amp; clicks</span> for you.</h1>
-<p>A free voice assistant for Windows — speak naturally in Bangla, Hindi, English and more.
-It runs smoothly even on a low-quality PC, because the heavy AI work happens in the cloud.</p>
-<a class="btn" href="https://github.com/foyezahmed85-star/foyez-ai-voice-assistant/releases/download/v6.4.1/Foyez.AI.Voice.Assistant-6.4.1-win.zip">⬇ Download free for Windows — v6.4.1</a>
-<a class="btn ghost" href="#how">How to activate</a>
-<img class="shot" src="screenshots/1-home-v6-2.png" alt="Foyez AI Voice Assistant home screen">
-</section>
+<nav aria-label="Main">
+  <div class="nav">
+    <a class="brand" href="#top"><span class="orb" aria-hidden="true"></span><span>FOYEZ AI<small>VOICE ASSISTANT</small></span></a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#app">Inside the app</a>
+      <a href="#how">How it works</a>
+      <a href="#creator">Creator</a>
+      <a class="cta" href="#download">Download</a>
+    </div>
+  </div>
+</nav>
 
-<h2>What it <span>does</span></h2>
-<div class="grid">
-<div class="card"><h3>🎙️ Live voice conversation</h3><p>Speak naturally; it answers out loud with an animated AI face and a transcript beside the face — nothing covered.</p></div>
-<div class="card"><h3>🖱️ Accurate voice PC control (new in 6.2)</h3><p>It finds buttons and boxes by name using Windows UI Automation, clicks the exact centre, verifies the cursor and result, and retries another way if needed. Say “click Cancel” or “type my name in the search box”.</p></div>
-<div class="card"><h3>🔎 Find anything (new in 6.2)</h3><p>Say “open Bluetooth”, “find my CV” or “search cats on YouTube” — it searches apps, Settings, your files and the web, then opens the best match.</p></div>
-<div class="card"><h3>🩺 Self Check &amp; Fix problems (new in 6.2)</h3><p>Ask “What's wrong?” or press Fix problems — it checks internet, keys, microphone, voice, clicking and settings, repairs common faults itself, and speaks the result.</p></div>
-<div class="card"><h3>🛑 Esc rescue key</h3><p>Press Esc any time to stop it instantly. Sending, deleting, buying and passwords always ask first.</p></div>
-<div class="card"><h3>🔌 Real connections</h3><p>Your own free Gemini key as the voice brain, free backup AIs, email alerts spoken aloud, and Telegram phone commands. Keys stay on your PC.</p></div>
-<div class="card"><h3>💾 Memory &amp; tools</h3><p>Remembers your notes and conversations locally. Translator, reminders, image maker, email writer, file help and an offline local mode included.</p></div>
-</div>
+<main class="wrap" id="top">
 
-<h2 id="how">How to run &amp; <span>activate</span></h2>
-<ol class="steps">
-<li><b>Download</b> the Windows zip (button above) and <b>extract</b> it.</li>
-<li>Open the folder and double-click <b>INSTALL.bat</b>. If Windows shows a blue protection screen, click <b>More info → Run anyway</b>.</li>
-<li>In the app open <b>Tools → Free API Keys → Gemini</b>, sign in with Google, click <b>Create API key</b> and copy it. Free — never give a card.</li>
-<li><b>Activate:</b> click the sleeping AI face, paste your key, press <b>Save and wake up</b>.</li>
-<li><b>Talk:</b> “Open YouTube”, “Write my name in Notepad”, “What is the weather?” Click the face to sleep/wake.</li>
-<li><b>Permissions:</b> Settings → Full PC control, or Ask before action. Voice/mic buttons are under the face.</li>
-<li><b>Something wrong?</b> Ask “What's wrong?” or open Tools → Self Check.</li>
-<li><b>Auto-update:</b> the app checks GitHub on start. Update → Download update → Install update &amp; restart. Keys and memory are kept.</li>
-</ol>
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div>
+      <p class="kicker">Windows Voice AI Assistant</p>
+      <h1>Talk to your computer.<br>It <span class="glow">listens, sees,</span><br>and acts.</h1>
+      <p class="lede">Foyez AI Voice Assistant is a Jarvis-style AI that lives on your Windows laptop. Speak naturally — it <strong>sees your screen</strong>, moves a <strong>glowing cursor</strong>, clicks, types, and controls Windows for you. No hands needed.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#download">Get the download</a>
+        <a class="btn btn-ghost" href="#features">See what it can do</a>
+      </div>
+      <ul class="hero-points">
+        <li><b>Bangla · Hindi · English</b> + 50 languages</li>
+        <li><b>Free</b> API key</li>
+        <li>Keys stay <b>on your laptop</b></li>
+        <li>Runs on a <b>modest laptop</b></li>
+        <li><b>4 looks</b> + your own photo</li>
+        <li>Custom <b>plugins</b></li>
+      </ul>
+    </div>
 
-<h2>Screenshots</h2>
-<div class="shots">
-<img src="screenshots/2-getting-started.png" alt="Getting Started guide inside the app">
-<img src="screenshots/3-tools.png" alt="Tools panel">
-<img src="screenshots/4-self-check.png" alt="Self Check showing a problem and its fix">
-</div>
+    <div class="stage" id="stage" data-look="1">
+      <canvas id="machine" role="img" aria-label="Animated transparent AI machine body showing its brain, heart, memory and CPU with glowing lights, moving eyes and a speaking mouth"></canvas>
+      <img class="custom-photo" id="customPhoto" alt="Your chosen look for Foyez AI Voice Assistant">
+      <div class="hud hud-status"><span class="dot" aria-hidden="true"></span><span id="status">LISTENING</span></div>
+      <div class="hud hud-heart">♥ <b id="bpm">71</b> BPM</div>
+      <div class="bubble" aria-live="polite">
+        <span class="who">FOYEZ AI</span>
+        <p id="bubbleText">Hello! I am Foyez AI Voice Assistant. Tap a command below and watch me work.</p>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="looks" aria-label="Choose the AI look">
+        <span class="looks-label">Look</span>
+        <button class="look-btn" data-look="humanoid" aria-pressed="true">Neural Humanoid</button>
+        <button class="look-btn" data-look="brain" aria-pressed="false">Real AI Brain</button>
+        <label class="look-upload">Your photo<input type="file" id="photoInput" accept="image/*"></label>
+      </div>
+    </div>
+  </div>
 
-<h2>Questions</h2>
-<details><summary>Is it really free?</summary><p>Yes. The app is free and you bring your own free API key. When a free limit ends, nothing is charged — make a new key and continue.</p></details>
-<details><summary>Do I need an account?</summary><p>No account or email login is needed to use the app. Only a free Gemini API key from your Google account.</p></details>
-<details><summary>Will it run on my old PC?</summary><p>Yes — it runs smoothly even on a low-quality PC, because the heavy AI work happens in the cloud.</p></details>
-<details><summary>Is my key safe?</summary><p>Your keys are stored only on your PC and are sent only to the AI provider you connected.</p></details>
-<details><summary>What if something doesn't work?</summary><p>Ask the assistant “What's wrong?” — its Self Check finds the problem and tells you the exact fix, step by step.</p></details>
+  <div class="try">
+    <p>Try a voice command</p>
+    <div class="chips">
+      <button class="chip" data-cmd="settings"><span>🎙</span>“Open Settings”</button>
+      <button class="chip" data-cmd="bluetooth"><span>🎙</span>“Turn on Bluetooth”</button>
+      <button class="chip" data-cmd="volume"><span>🎙</span>“Volume up”</button>
+      <button class="chip" data-cmd="type"><span>🎙</span>“Type this for me”</button>
+      <button class="chip" data-cmd="bangla"><span>🎙</span>“Tumi Bangla bolo?”</button>
+    </div>
+  </div>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features">
+    <div class="sec-head">
+      <p class="kicker">Features</p>
+      <h2>One voice. Your whole computer.</h2>
+      <p>Everything happens on your Windows laptop — you talk, Foyez AI Voice Assistant understands, looks at the screen, and does the clicking and typing itself.</p>
+    </div>
+
+    <div class="bento">
+      <article class="card wide" style="--accent:var(--cyan)">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg></div>
+        <h3>Talk in your own language</h3>
+        <p>Speak naturally in Bangla, Hindi or English — and more than 50 languages in total. It answers you back out loud, in the language you used.</p>
+        <div class="langs"><span>Bangla</span><span>Hindi</span><span>English</span><span class="more">+ 50 more languages</span></div>
+      </article>
+
+      <article class="card wide" style="--accent:var(--blue)">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>It sees your screen</h3>
+        <p>Foyez AI Voice Assistant looks at what is on your display, finds the right button or menu, and knows where to click — just like a person sitting beside you.</p>
+        <div class="desktop" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="win"><b>Settings</b>
+            <div class="row">Bluetooth <span class="toggle"></span></div>
+            <div class="row">Wi-Fi <span>On</span></div>
+          </div>
+          <div class="click-ring"></div>
+          <div class="cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 7-6.5 1.5L9 18z" fill="#a5f3fc" stroke="#22d3ee" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+        </div>
+      </article>
+
+      <article class="card" style="--accent:var(--cyan)">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 7-6.5 1.5L9 18z"/></svg></div>
+        <h3>Clicks with a glowing cursor</h3>
+        <p>Its own bright cursor glides across the screen so you always see exactly where it moves and what it clicks.</p>
+      </article>
+
+      <article class="card" style="--accent:var(--violet)">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></svg></div>
+        <h3>Types for you</h3>
+        <p>Dictate a message, a search, or a whole document. It types into the right box — no keyboard needed.</p>
+      </article>
+
+      <article class="card" style="--accent:var(--blue)">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg></div>
+        <h3>Controls Windows</h3>
+        <p>Open Settings, switch Bluetooth, raise the volume, change brightness — all by voice, deep inside Windows menus too.</p>
+      </article>
+
+      <article class="card" style="--accent:var(--rose)">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.4 5 5.8 5c2 0 3.4 1.1 4.2 2.4h4C14.8 6.1 16.2 5 18.2 5c3.4 0 5.4 3.6 3.8 6.7C19.5 16.4 12 21 12 21Z" transform="scale(.92) translate(1 0)"/></svg></div>
+        <h3>Remembers your conversations</h3>
+        <p>What you talked about before stays remembered, so tomorrow it still knows your name, your preferences, and where you left off.</p>
+      </article>
+
+      <article class="card wide" style="--accent:var(--green)">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
+        <h3>Connect many free AIs</h3>
+        <p>Plug in the free AI services you already use — Gemini, Groq, OpenRouter, Cerebras, Mistral, SambaNova and NVIDIA. One stops, another takes over. Your API keys stay on your laptop, never on someone else's server.</p>
+      </article>
+
+      <article class="card wide" style="--accent:var(--amber)">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 20h20"/></svg></div>
+        <h3>Runs well on a modest laptop</h3>
+        <p>No gaming PC required. Runs smoothly even on a low-end PC — the AI brains live in the free cloud services, so your PC stays light and fast.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= INSIDE THE APP ================= -->
+  <section id="app">
+    <div class="sec-head">
+      <p class="kicker">Inside the app</p>
+      <h2>Everything lives in the side menu</h2>
+      <p>Settings, Update, Plugins, Connection, Memory and About — always one tap away on the side. Try the preview below: tap each item.</p>
+    </div>
+
+    <div class="app-shell">
+      <div class="side-menu" role="tablist" aria-label="App side menu">
+        <p class="side-title">Foyez AI Voice Assistant Menu</p>
+        <button class="side-item" role="tab" aria-selected="true" data-panel="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>Settings</button>
+        <button class="side-item" role="tab" aria-selected="false" data-panel="update"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Update</button>
+        <button class="side-item" role="tab" aria-selected="false" data-panel="plugins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M5 8h14v3a7 7 0 0 1-14 0z"/><path d="M12 18v4"/></svg>Plugins</button>
+        <button class="side-item" role="tab" aria-selected="false" data-panel="connection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Connection<span class="badge">MAIL</span></button>
+        <button class="side-item" role="tab" aria-selected="false" data-panel="memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Memory</button>
+        <button class="side-item" role="tab" aria-selected="false" data-panel="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg>About</button>
+      </div>
+
+      <div class="app-panel">
+        <div class="panel-view active" id="panel-settings">
+          <h3>Settings</h3>
+          <p>Choose your language, voice and look — <b>the animated Neural Humanoid, the animated Real AI Brain, or your own photo</b>. Whichever look is in front, the eyes, mouth, brain and heartbeat keep moving while it talks.</p>
+          <div class="perm-row">
+            <div class="perm-text"><b>Full PC control</b><span>With your permission, Foyez AI Voice Assistant clicks exactly where you tell it.</span></div>
+            <button class="switch" id="permSwitch" role="switch" aria-checked="true" aria-label="Full PC control permission"></button>
+          </div>
+          <p id="permNote" aria-live="polite"><b>Permission on:</b> “Click there” — and the glowing cursor clicks there.</p>
+        </div>
+
+        <div class="panel-view" id="panel-update">
+          <h3>Update</h3>
+          <p>One tap checks for the newest version of Foyez AI Voice Assistant and installs it for you. Your settings, memory, plugins and looks stay exactly as they are.</p>
+          <div class="ping-line"><span class="ping-dot live" aria-hidden="true"></span><span>Version check happens inside the app — no hunting for files.</span></div>
+        </div>
+
+        <div class="panel-view" id="panel-plugins">
+          <h3>Plugins</h3>
+          <p>Connect the tools you already use, and <b>add your own custom plugins</b> whenever you like — build the assistant around your life.</p>
+          <div class="plugin-grid" id="pluginGrid">
+            <span class="plugin-chip"><i></i>Gmail</span>
+            <span class="plugin-chip"><i></i>Google Calendar</span>
+            <span class="plugin-chip"><i></i>Google Drive</span>
+            <span class="plugin-chip"><i></i>YouTube</span>
+            <span class="plugin-chip"><i></i>Facebook</span>
+            <span class="plugin-chip"><i></i>WhatsApp</span>
+          </div>
+          <form class="add-plugin" id="addPluginForm">
+            <input id="pluginName" type="text" placeholder="Name your custom plugin…" maxlength="40" aria-label="Custom plugin name">
+            <button class="btn btn-primary" type="submit">Add custom plugin</button>
+          </form>
+        </div>
+
+        <div class="panel-view" id="panel-connection">
+          <h3>Connection</h3>
+          <p>Your <b>email stays connected</b> inside the app. When a new email arrives, Foyez AI Voice Assistant tells you out loud — no need to keep checking your inbox.</p>
+          <div class="mail-note"><div><b>New email?</b> You will hear: “You have a new email.” Then just ask Foyez AI Voice Assistant to read it to you.</div></div>
+          <p style="margin-top:18px">You can also <b>ping other devices and services</b> to check they are alive and answering:</p>
+          <div class="ping-line"><span class="ping-dot" id="pingDot" aria-hidden="true"></span><span id="pingText">Ready to ping — printer, router, another computer, a website…</span></div>
+          <button class="btn btn-ghost" id="pingBtn" type="button">Ping now</button>
+        </div>
+
+        <div class="panel-view" id="panel-memory">
+          <h3>Memory</h3>
+          <p>Foyez AI Voice Assistant <b>remembers your earlier conversations</b> — your name, your preferences, and what you were working on. Come back tomorrow and it picks up right where you left off.</p>
+          <div class="ping-line"><span class="ping-dot live" aria-hidden="true"></span><span>Memory lives with the app, ready every time you start talking.</span></div>
+        </div>
+
+        <div class="panel-view" id="panel-about">
+          <h3>About</h3>
+          <ul class="about-list">
+            <li><b>App</b><span>Foyez AI Voice Assistant for Windows</span></li>
+            <li><b>Created by</b><span>Foyez Ahmed</span></li>
+            <li><b>Creator</b><span>Bangladeshi, living in Germany</span></li>
+            <li><b>Languages</b><span>Bangla, Hindi, English and 50+ more</span></li>
+            <li><b>Facebook</b><span><a href="https://www.facebook.com/share/1AEYkeZQuK/?mibextid=wwXIfr" target="_blank" rel="noopener">Message Foyez Ahmed</a></span></li>
+            <li><b>Email</b><span><a href="mailto:foyezahmed85@gmail.com">foyezahmed85@gmail.com</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW ================= -->
+  <section id="how">
+    <div class="sec-head center">
+      <p class="kicker">How it works</p>
+      <h2>Speak. It sees. It acts.</h2>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="num">01</div>
+        <h3>You speak</h3>
+        <p>Just say what you want, the way you would ask a person. Bangla, Hindi, English — your choice, any time.</p>
+        <div class="say">“Bluetooth on koro”</div>
+      </article>
+      <article class="step">
+        <div class="num">02</div>
+        <h3>It sees &amp; thinks</h3>
+        <p>Foyez AI Voice Assistant looks at your screen, understands what is open, and plans the clicks and typing needed to finish the job.</p>
+        <div class="say">SCREEN → UNDERSTOOD ✓</div>
+      </article>
+      <article class="step">
+        <div class="num">03</div>
+        <h3>The glowing cursor acts</h3>
+        <p>Watch its bright cursor move, click and type for you — then it tells you out loud when the work is done.</p>
+        <div class="say">“Done! Bluetooth is on.”</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= FREE AI ================= -->
+  <section id="ai">
+    <div class="sec-head center">
+      <p class="kicker">Free AI connections</p>
+      <h2>Bring your own free AI brain</h2>
+      <p>Foyez AI Voice Assistant connects to the free tiers of today's best AI services. Pick one, or connect them all.</p>
+    </div>
+    <div class="providers">
+      <div class="provider">Gemini<small>FREE KEY</small></div>
+      <div class="provider">Groq<small>FREE KEY</small></div>
+      <div class="provider">OpenRouter<small>FREE KEY</small></div>
+      <div class="provider">Cerebras<small>FREE KEY</small></div>
+      <div class="provider">Mistral<small>FREE KEY</small></div>
+      <div class="provider">SambaNova<small>FREE KEY</small></div>
+      <div class="provider">NVIDIA<small>FREE KEY</small></div>
+    </div>
+    <div class="keynote">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6"/></svg>
+      <div><b>Your keys stay on your laptop.</b> You paste your own free API key into the app once, and it is stored only on your computer — it is never sent to this website or anywhere else.</div>
+    </div>
+  </section>
+
+  <!-- ================= DOWNLOAD ================= -->
+  <section id="download">
+    <div class="sec-head">
+      <p class="kicker">Download</p>
+      <h2>Get Foyez AI Voice Assistant on Windows</h2>
+    </div>
+    <div class="split">
+      <div class="spec">
+        <h3>What you need</h3>
+        <table>
+          <tr><td>System</td><td><b>Windows</b> laptop or PC</td></tr>
+          <tr><td>Performance</td><td><b>Runs smoothly even on a low-end PC</b></td></tr>
+          <tr><td>Internet</td><td>Needed — the AI brains run on free cloud services</td></tr>
+          <tr><td>Microphone</td><td>Built-in laptop mic is enough</td></tr>
+          <tr><td>API key</td><td><b>Free</b> — from Gemini, Groq, OpenRouter or another provider above</td></tr>
+          <tr><td>Price</td><td><b>No payment. No signup on this page.</b></td></tr>
+        </table>
+      </div>
+      <div class="download">
+        <span class="dl-badge">● VERSION 6.5.0 · WINDOWS</span>
+        <h3>Download version 6.5.0 for Windows</h3>
+        <p>Download the free Windows zip from <b>GitHub Releases</b>, extract it and run <b>INSTALL.bat</b>. Already have the app? It checks for updates automatically on start — one click downloads, the next installs and restarts, keeping your keys and memory.</p>
+        <p><b>What is new in 6.5.0:</b> same design, smarter hands — the app’s own glowing fire arrow now glides to the exact centre before every click (button-by-name, typing box and video thumbnail too), “point to …” shows a control without clicking, Send/Buy/Delete buttons always ask first, and the Telegram channel, Telegram community, Facebook and this website now live inside the app (About &gt; Community &amp; links). New: screen recording with your voice (microphone + computer sound, saved to Videos/FoyezAI), plus voice extras — screenshot, clipboard read-aloud, battery/system info, prayer times and dua, reminders, focus timer, notes, QR code and password generator. Accurate clicking by button name, say-anything find/open, Self Check with “Fix problems”, and auto-update stay.</p>
+        <p>There is <b>no payment and no signup form</b> on this page — just ask, and start talking to your computer.</p>
+        <div class="dl-actions">
+          <a class="btn btn-primary" href="https://github.com/foyezahmed85-star/foyez-ai-voice-assistant/releases/latest" target="_blank" rel="noopener">Download v6.5.0 (GitHub)</a>
+          <a class="btn btn-ghost" href="mailto:foyezahmed85@gmail.com?subject=Foyez%20AI%20Voice%20Assistant%20download">Email Foyez</a>
+        </div>
+        <p class="fineprint">foyezahmed85@gmail.com</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CREATOR ================= -->
+  <section id="creator">
+    <div class="sec-head">
+      <p class="kicker">Creator</p>
+      <h2>Made by Foyez Ahmed</h2>
+    </div>
+    <div class="creator">
+      <div class="avatar" aria-hidden="true">FA</div>
+      <div>
+        <h3>Foyez Ahmed</h3>
+        <p>Created by <b>Foyez Ahmed</b>, a Bangladeshi creator living in <b>Germany</b>. He built Foyez AI Voice Assistant so anyone can control their computer by voice — in Bangla, Hindi, English and 50+ languages — on an ordinary laptop, with free AI.</p>
+      </div>
+      <div class="creator-links">
+        <a class="link-fb" href="https://www.facebook.com/share/1AEYkeZQuK/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://t.me/foyezappsai" target="_blank" rel="noopener">Telegram Channel</a>
+        <a href="https://t.me/foyezappsaicommunity" target="_blank" rel="noopener">Telegram Community</a>
+        <a class="link-mail" href="mailto:foyezahmed85@gmail.com">foyezahmed85@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <footer>
-<p><b>Created by Foyez Ahmed</b>, a Bangladeshi builder living in Germany.</p>
-<p>Inspired by SkyDive — built free for Windows so everyone can use voice control.
-This is an independent project; it is not made or endorsed by SkyDive/OpenAI, and no proprietary SkyDive code is used.
-Input technique inspired by <a href="https://github.com/saadkamal/opensky">Opensky</a> (MIT License).</p>
-<p><a href="https://github.com/foyezahmed85-star/foyez-ai-voice-assistant">Source &amp; downloads on GitHub</a></p>
-<p>📢 <a href="https://t.me/foyezappsai">Telegram Channel — Foyez Ahmed | Apps &amp; AI</a> · 💬 <a href="https://t.me/foyezappsaicommunity">Telegram Community</a></p>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><span class="orb" aria-hidden="true"></span><span>FOYEZ AI<small>VOICE ASSISTANT</small></span></a>
+    <span>Created by Foyez Ahmed · Bangladeshi, living in Germany</span>
+    <span>
+      <a href="#features">Features</a> ·
+      <a href="#app">Inside the app</a> ·
+      <a href="#download">Download</a> ·
+      <a href="https://www.facebook.com/share/1AEYkeZQuK/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
+    </span>
+  </div>
 </footer>
-</div>
-</body>
+
+<script>
+(function(){
+  "use strict";
+  var canvas = document.getElementById('machine');
+  var ctx = canvas.getContext('2d');
+  var stage = document.getElementById('stage');
+  var statusEl = document.getElementById('status');
+  var bubbleEl = document.getElementById('bubbleText');
+  var bpmEl = document.getElementById('bpm');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var W = 0, H = 0, DPR = 1;
+  function resize(){
+    var r = canvas.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+
+  /* pointer for eyes */
+  var pointer = {x:.5, y:.35, active:false};
+  window.addEventListener('pointermove', function(e){
+    var r = canvas.getBoundingClientRect();
+    pointer.x = (e.clientX - r.left) / Math.max(r.width,1);
+    pointer.y = (e.clientY - r.top) / Math.max(r.height,1);
+    pointer.active = true;
+  }, {passive:true});
+
+  var speakingUntil = 0, actingUntil = 0;
+  var start = performance.now();
+
+  /* brain nodes (relative inside brain ellipse) */
+  var nodes = [];
+  (function(){
+    var seed = 7;
+    function rnd(){ seed = (seed*16807) % 2147483647; return seed/2147483647; }
+    for (var i=0;i<26;i++){
+      var a = rnd()*Math.PI*2, d = Math.sqrt(rnd())*0.86;
+      nodes.push({x:Math.cos(a)*d, y:Math.sin(a)*d*0.72, p:rnd()*Math.PI*2, s:1.4+rnd()*2.2});
+    }
+  })();
+
+  function rr(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+  }
+  function glow(color, blur){ ctx.shadowColor = color; ctx.shadowBlur = blur; }
+  function noGlow(){ ctx.shadowBlur = 0; }
+
+  function label(text, x, y, tx, ty, color, align){
+    ctx.save();
+    ctx.strokeStyle = color; ctx.globalAlpha = .65; ctx.lineWidth = 1;
+    ctx.setLineDash([3,4]);
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(tx,ty); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1; ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(tx,ty,2.6,0,Math.PI*2); ctx.fill();
+    var fs = Math.max(10, W*0.028);
+    ctx.font = '700 ' + fs + 'px Orbitron, sans-serif';
+    ctx.textAlign = align; ctx.textBaseline = 'middle';
+    glow(color, 9);
+    ctx.fillText(text, x + (align==='right' ? -6 : 6), y);
+    ctx.restore();
+  }
+
+  function heartPath(cx, cy, s){
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + s*0.95);
+    ctx.bezierCurveTo(cx - s*1.5, cy + s*0.05, cx - s*0.95, cy - s*1.05, cx, cy - s*0.38);
+    ctx.bezierCurveTo(cx + s*0.95, cy - s*1.05, cx + s*1.5, cy + s*0.05, cx, cy + s*0.95);
+    ctx.closePath();
+  }
+
+  function draw(now){
+    var t = (now - start) / 1000;
+    ctx.clearRect(0,0,W,H);
+    var cx = W/2;
+    var u = Math.min(W, H/1.14);           /* body unit */
+    var speaking = now < speakingUntil;
+    var acting = now < actingUntil;
+    var bob = reduced ? 0 : Math.sin(t*1.5)*u*0.008;
+
+    /* backdrop particles */
+    ctx.save();
+    for (var i=0;i<42;i++){
+      var px = ((i*97.3) % 100)/100*W;
+      var py = ((i*57.7 + (reduced?0:t*7*(1+(i%3)))) % 100)/100*H;
+      ctx.globalAlpha = .18 + .5*Math.abs(Math.sin(t*1.4 + i));
+      ctx.fillStyle = i%5===0 ? '#fda4af' : '#67e8f9';
+      ctx.beginPath(); ctx.arc(px,py,i%4===0?1.9:1.1,0,Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+
+    /* HUD rings around whole body */
+    ctx.save();
+    ctx.translate(cx, H*0.47 + bob);
+    var ringR = u*0.46;
+    ctx.strokeStyle = 'rgba(56,189,248,.20)'; ctx.lineWidth = 1.2;
+    ctx.setLineDash([4,10]); ctx.lineDashOffset = reduced?0:-t*14;
+    ctx.beginPath(); ctx.arc(0,0,ringR,0,Math.PI*2); ctx.stroke();
+    ctx.setLineDash([26,16]); ctx.lineDashOffset = reduced?0:t*9;
+    ctx.strokeStyle = 'rgba(34,211,238,.34)';
+    ctx.beginPath(); ctx.arc(0,0,ringR*0.93,0,Math.PI*2); ctx.stroke();
+    ctx.setLineDash([]);
+    for (var k=0;k<4;k++){
+      var aa = (reduced?0:t*0.5) + k*Math.PI/2;
+      ctx.fillStyle = '#22d3ee'; glow('#22d3ee',12);
+      ctx.beginPath(); ctx.arc(Math.cos(aa)*ringR, Math.sin(aa)*ringR, 3, 0, Math.PI*2); ctx.fill();
+    }
+    noGlow(); ctx.restore();
+
+    /* geometry */
+    var headW = u*0.52, headH = u*0.50;
+    var headX = cx - headW/2, headY = H*0.045 + bob;
+    var torsoY = headY + headH + u*0.04;
+    var torsoW = u*0.78, torsoH = H*0.40;
+    var torsoX = cx - torsoW/2;
+
+    /* torso (transparent glass body) */
+    ctx.save();
+    var tg = ctx.createLinearGradient(0,torsoY,0,torsoY+torsoH);
+    tg.addColorStop(0,'rgba(34,211,238,.13)'); tg.addColorStop(.55,'rgba(14,116,233,.07)'); tg.addColorStop(1,'rgba(34,211,238,.02)');
+    ctx.beginPath();
+    ctx.moveTo(cx - torsoW*0.30, torsoY);
+    ctx.quadraticCurveTo(cx, torsoY - u*0.035, cx + torsoW*0.30, torsoY);
+    ctx.quadraticCurveTo(cx + torsoW*0.52, torsoY + torsoH*0.10, cx + torsoW*0.46, torsoY + torsoH*0.42);
+    ctx.quadraticCurveTo(cx + torsoW*0.40, torsoY + torsoH*0.86, cx + torsoW*0.30, torsoY + torsoH);
+    ctx.lineTo(cx - torsoW*0.30, torsoY + torsoH);
+    ctx.quadraticCurveTo(cx - torsoW*0.40, torsoY + torsoH*0.86, cx - torsoW*0.46, torsoY + torsoH*0.42);
+    ctx.quadraticCurveTo(cx - torsoW*0.52, torsoY + torsoH*0.10, cx - torsoW*0.30, torsoY);
+    ctx.closePath();
+    ctx.fillStyle = tg; ctx.fill();
+    ctx.strokeStyle = 'rgba(103,232,249,.75)'; ctx.lineWidth = 1.8; glow('#22d3ee',16); ctx.stroke(); noGlow();
+    ctx.clip();
+
+    /* chest circuit traces */
+    ctx.strokeStyle = 'rgba(56,189,248,.30)'; ctx.lineWidth = 1.2;
+    var traces = [[-0.30,0.16,-0.12,0.16],[-0.12,0.16,-0.12,0.34],[0.30,0.16,0.12,0.16],[0.12,0.16,0.12,0.34],
+                  [-0.34,0.62,-0.10,0.62],[0.34,0.62,0.10,0.62],[0,0.02,0,0.16]];
+    traces.forEach(function(tr){
+      ctx.beginPath();
+      ctx.moveTo(cx + tr[0]*torsoW, torsoY + tr[1]*torsoH);
+      ctx.lineTo(cx + tr[2]*torsoW, torsoY + tr[3]*torsoH);
+      ctx.stroke();
+    });
+    /* travelling light pulses on traces */
+    if (!reduced){
+      traces.forEach(function(tr,idx){
+        var p = (t*0.55 + idx*0.17) % 1;
+        var lx = cx + (tr[0] + (tr[2]-tr[0])*p)*torsoW;
+        var ly = torsoY + (tr[1] + (tr[3]-tr[1])*p)*torsoH;
+        ctx.fillStyle = '#a5f3fc'; glow('#22d3ee',10);
+        ctx.beginPath(); ctx.arc(lx,ly,2.2,0,Math.PI*2); ctx.fill(); noGlow();
+      });
+    }
+    ctx.restore();
+
+    /* neck */
+    ctx.save();
+    ctx.strokeStyle = 'rgba(103,232,249,.6)'; ctx.lineWidth = 1.4;
+    for (var n=-1;n<=1;n++){
+      ctx.beginPath();
+      ctx.moveTo(cx + n*u*0.045, headY + headH*0.97);
+      ctx.lineTo(cx + n*u*0.045, torsoY + u*0.01);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    /* head (transparent dome) */
+    ctx.save();
+    var hg = ctx.createRadialGradient(cx, headY+headH*0.34, u*0.05, cx, headY+headH*0.5, headW*0.85);
+    hg.addColorStop(0,'rgba(125,211,252,.20)'); hg.addColorStop(.6,'rgba(14,116,233,.09)'); hg.addColorStop(1,'rgba(34,211,238,.03)');
+    rr(headX, headY, headW, headH, headW*0.42);
+    ctx.fillStyle = hg; ctx.fill();
+    ctx.strokeStyle = 'rgba(165,243,252,.9)'; ctx.lineWidth = 2; glow('#22d3ee',20); ctx.stroke(); noGlow();
+    /* dome shine */
+    ctx.beginPath();
+    ctx.ellipse(cx - headW*0.24, headY + headH*0.20, headW*0.16, headH*0.09, -0.6, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(224,242,254,.16)'; ctx.fill();
+    ctx.restore();
+
+    /* ears / side lights */
+    [-1,1].forEach(function(side){
+      var ex = cx + side*(headW/2 + u*0.012), ey = headY + headH*0.52;
+      ctx.save();
+      rr(ex - u*0.016, ey - u*0.055, u*0.032, u*0.11, u*0.016);
+      ctx.fillStyle = 'rgba(14,116,233,.35)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(103,232,249,.8)'; ctx.lineWidth = 1.4; glow('#22d3ee',10); ctx.stroke();
+      ctx.fillStyle = speaking ? '#67e8f9' : '#0ea5e9';
+      ctx.beginPath(); ctx.arc(ex, ey, u*0.011, 0, Math.PI*2); ctx.fill();
+      ctx.restore();
+    });
+
+    /* ---- BRAIN ---- */
+    var brainCx = cx + (reduced?0:Math.sin(t*1.9)*u*0.006);
+    var brainCy = headY + headH*0.30 + (reduced?0:Math.sin(t*2.3)*u*0.008);
+    var brainRx = headW*0.33, brainRy = headH*0.185;
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(brainCx, brainCy, brainRx, brainRy, 0, 0, Math.PI*2);
+    var bg2 = ctx.createRadialGradient(brainCx,brainCy,4,brainCx,brainCy,brainRx);
+    bg2.addColorStop(0,'rgba(167,139,250,.34)'); bg2.addColorStop(1,'rgba(124,58,237,.08)');
+    ctx.fillStyle = bg2; ctx.fill();
+    ctx.strokeStyle = 'rgba(196,181,253,.75)'; ctx.lineWidth = 1.4; glow('#a78bfa',14); ctx.stroke(); noGlow();
+    /* synapses */
+    ctx.strokeStyle = 'rgba(196,181,253,.38)'; ctx.lineWidth = 1;
+    for (var a2=0;a2<nodes.length;a2++){
+      for (var b2=a2+1;b2<nodes.length;b2++){
+        var dx = nodes[a2].x-nodes[b2].x, dy = nodes[a2].y-nodes[b2].y;
+        if (dx*dx+dy*dy < 0.16){
+          ctx.beginPath();
+          ctx.moveTo(brainCx + nodes[a2].x*brainRx, brainCy + nodes[a2].y*brainRy/0.72);
+          ctx.lineTo(brainCx + nodes[b2].x*brainRx, brainCy + nodes[b2].y*brainRy/0.72);
+          ctx.stroke();
+        }
+      }
+    }
+    nodes.forEach(function(nd){
+      var pulse = reduced ? .8 : .55 + .45*Math.sin(t*2.6 + nd.p);
+      ctx.fillStyle = 'rgba(221,214,254,' + pulse + ')';
+      glow('#a78bfa', 10*pulse);
+      ctx.beginPath();
+      ctx.arc(brainCx + nd.x*brainRx, brainCy + nd.y*brainRy/0.72, nd.s*(0.8+0.4*pulse), 0, Math.PI*2);
+      ctx.fill();
+    });
+    noGlow(); ctx.restore();
+
+    /* ---- EYES (moving, blinking) ---- */
+    var eyeY = headY + headH*0.60;
+    var eyeDX = headW*0.20, eyeR = u*0.045;
+    var lookX, lookY;
+    if (pointer.active && !reduced){
+      lookX = Math.max(-1, Math.min(1, (pointer.x - .5)*2.2));
+      lookY = Math.max(-1, Math.min(1, (pointer.y - .32)*2.2));
+    } else {
+      lookX = reduced ? 0 : Math.sin(t*0.7)*0.75;
+      lookY = reduced ? 0 : Math.sin(t*0.53+1.2)*0.45;
+    }
+    var blinkPhase = t % 3.7;
+    var blink = (!reduced && blinkPhase > 3.55) ? Math.max(0.08, 1 - Math.sin((blinkPhase-3.55)/0.15*Math.PI)) : 1;
+    [-1,1].forEach(function(side){
+      var ex = cx + side*eyeDX;
+      ctx.save();
+      ctx.beginPath(); ctx.ellipse(ex, eyeY, eyeR*1.25, eyeR*blink, 0, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(3,20,38,.85)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(103,232,249,.85)'; ctx.lineWidth = 1.6; glow('#22d3ee',12); ctx.stroke(); noGlow();
+      if (blink > 0.25){
+        var px2 = ex + lookX*eyeR*0.5, py2 = eyeY + lookY*eyeR*0.38;
+        var ig = ctx.createRadialGradient(px2,py2,1,px2,py2,eyeR*0.72);
+        ig.addColorStop(0,'#ecfeff'); ig.addColorStop(.35,'#22d3ee'); ig.addColorStop(1,'#0369a1');
+        ctx.fillStyle = ig; glow('#22d3ee',16);
+        ctx.beginPath(); ctx.arc(px2,py2,eyeR*0.62,0,Math.PI*2); ctx.fill(); noGlow();
+        ctx.fillStyle = '#082f49';
+        ctx.beginPath(); ctx.arc(px2,py2,eyeR*0.28,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(px2-eyeR*0.18,py2-eyeR*0.2,eyeR*0.11,0,Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
+    });
+
+    /* ---- MOUTH (speaking waveform) ---- */
+    var mouthY = headY + headH*0.815;
+    ctx.save();
+    var bars = 13, bw = u*0.016, gap = u*0.011;
+    var totalW = bars*bw + (bars-1)*gap;
+    for (var m=0;m<bars;m++){
+      var center = 1 - Math.abs(m-(bars-1)/2)/((bars-1)/2);
+      var amp = speaking && !reduced
+        ? (0.25 + 0.75*Math.abs(Math.sin(t*11 + m*1.15))) * (0.35+0.65*center)
+        : 0.16 + 0.10*center + (reduced?0:0.05*Math.sin(t*2+m));
+      var bh = u*0.055*amp + 3;
+      var bx = cx - totalW/2 + m*(bw+gap);
+      rr(bx, mouthY - bh/2, bw, bh, bw/2);
+      ctx.fillStyle = speaking ? '#67e8f9' : 'rgba(103,232,249,.75)';
+      glow('#22d3ee', speaking?14:7); ctx.fill();
+    }
+    noGlow(); ctx.restore();
+
+    /* ---- HEART (beating) ---- */
+    var heartCx = cx - torsoW*0.185, heartCy = torsoY + torsoH*0.34;
+    var beatPhase = reduced ? 0 : (t*1.18) % 1;
+    var beat = Math.exp(-Math.pow((beatPhase-0.10)/0.055,2)) + 0.55*Math.exp(-Math.pow((beatPhase-0.30)/0.05,2));
+    var heartS = u*0.062*(1 + beat*0.16);
+    ctx.save();
+    var hgr = ctx.createRadialGradient(heartCx,heartCy,2,heartCx,heartCy,heartS*2.4);
+    hgr.addColorStop(0,'rgba(251,113,133,'+(0.30+beat*0.30)+')'); hgr.addColorStop(1,'rgba(251,113,133,0)');
+    ctx.fillStyle = hgr;
+    ctx.beginPath(); ctx.arc(heartCx,heartCy,heartS*2.4,0,Math.PI*2); ctx.fill();
+    heartPath(heartCx, heartCy, heartS);
+    var hf = ctx.createLinearGradient(0,heartCy-heartS,0,heartCy+heartS);
+    hf.addColorStop(0,'#fda4af'); hf.addColorStop(.55,'#fb7185'); hf.addColorStop(1,'#e11d48');
+    ctx.fillStyle = hf; glow('#fb7185', 18+beat*22); ctx.fill(); noGlow();
+    ctx.strokeStyle = 'rgba(255,228,230,.85)'; ctx.lineWidth = 1.3; ctx.stroke();
+    ctx.restore();
+
+    /* ECG line across chest */
+    ctx.save();
+    ctx.beginPath();
+    var ecgY = torsoY + torsoH*0.545, ecgX0 = cx - torsoW*0.36, ecgX1 = cx + torsoW*0.36;
+    for (var exx=0; exx<=90; exx++){
+      var fx = exx/90;
+      var ph = ((fx*2.2 - (reduced?0:t*0.85)) % 1 + 1) % 1;
+      var spike = Math.exp(-Math.pow((ph-0.5)/0.018,2)) - 0.35*Math.exp(-Math.pow((ph-0.56)/0.02,2));
+      var yy = ecgY - spike*u*0.045;
+      var xx = ecgX0 + fx*(ecgX1-ecgX0);
+      if (exx===0) ctx.moveTo(xx,yy); else ctx.lineTo(xx,yy);
+    }
+    ctx.strokeStyle = 'rgba(251,113,133,.85)'; ctx.lineWidth = 1.8; glow('#fb7185',9); ctx.stroke(); noGlow();
+    ctx.restore();
+
+    /* ---- MEMORY (stacked bars) ---- */
+    var memCx = cx + torsoW*0.185, memCy = torsoY + torsoH*0.34;
+    var memW = u*0.155, memRowH = u*0.042;
+    ctx.save();
+    for (var r2=0;r2<3;r2++){
+      var ry = memCy - memRowH*1.65 + r2*(memRowH*1.28);
+      rr(memCx-memW/2, ry, memW, memRowH, 6);
+      ctx.fillStyle = 'rgba(124,58,237,.14)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(167,139,250,.8)'; ctx.lineWidth = 1.3; glow('#a78bfa',8); ctx.stroke(); noGlow();
+      var fillP = reduced ? .7 : .45 + .45*Math.abs(Math.sin(t*0.9 + r2*1.4));
+      rr(memCx-memW/2+3, ry+3, (memW-6)*fillP, memRowH-6, 4);
+      ctx.fillStyle = 'rgba(167,139,250,.75)'; ctx.fill();
+    }
+    ctx.restore();
+
+    /* ---- CPU (chip) ---- */
+    var cpuCx = cx, cpuCy = torsoY + torsoH*0.775, cpuS = u*0.155;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(52,211,153,.75)'; ctx.lineWidth = 2;
+    for (var p2=-2;p2<=2;p2++){
+      var off = p2*cpuS*0.19;
+      [[cpuCx+off,cpuCy-cpuS/2,cpuCx+off,cpuCy-cpuS/2-u*0.028],
+       [cpuCx+off,cpuCy+cpuS/2,cpuCx+off,cpuCy+cpuS/2+u*0.028],
+       [cpuCx-cpuS/2,cpuCy+off,cpuCx-cpuS/2-u*0.028,cpuCy+off],
+       [cpuCx+cpuS/2,cpuCy+off,cpuCx+cpuS/2+u*0.028,cpuCy+off]].forEach(function(pin){
+        ctx.beginPath(); ctx.moveTo(pin[0],pin[1]); ctx.lineTo(pin[2],pin[3]); ctx.stroke();
+      });
+    }
+    rr(cpuCx-cpuS/2, cpuCy-cpuS/2, cpuS, cpuS, 10);
+    var cg = ctx.createLinearGradient(cpuCx-cpuS/2,cpuCy-cpuS/2,cpuCx+cpuS/2,cpuCy+cpuS/2);
+    cg.addColorStop(0,'rgba(52,211,153,.30)'); cg.addColorStop(1,'rgba(4,47,46,.55)');
+    ctx.fillStyle = cg; ctx.fill();
+    ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.8; glow('#34d399', acting?26:15); ctx.stroke(); noGlow();
+    var corePulse = reduced ? .8 : .6 + .4*Math.sin(t*(acting?9:3.2));
+    rr(cpuCx-cpuS*0.26, cpuCy-cpuS*0.26, cpuS*0.52, cpuS*0.52, 7);
+    ctx.fillStyle = 'rgba(52,211,153,'+(0.35+corePulse*0.4)+')';
+    glow('#34d399', 18*corePulse); ctx.fill(); noGlow();
+    ctx.fillStyle = '#ecfdf5';
+    ctx.font = '700 ' + Math.max(9,u*0.032) + 'px Orbitron, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('AI', cpuCx, cpuCy+1);
+    ctx.restore();
+
+    /* ---- ARMS / HANDS (gesture while speaking) ---- */
+    [-1,1].forEach(function(side){
+      var shX = cx + side*torsoW*0.44, shY = torsoY + torsoH*0.14;
+      var wave = reduced ? 0 : Math.sin(t*(speaking?6.2:1.7) + (side>0?0:Math.PI)) * (speaking?u*0.045:u*0.014);
+      var elX = shX + side*u*0.085, elY = shY + torsoH*0.24;
+      var haX = elX + side*u*0.035, haY = elY + torsoH*0.20 + wave;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(103,232,249,.85)'; ctx.lineWidth = Math.max(3,u*0.016);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; glow('#22d3ee',12);
+      ctx.beginPath(); ctx.moveTo(shX,shY);
+      ctx.quadraticCurveTo(elX, elY, haX, haY); ctx.stroke();
+      ctx.fillStyle = '#a5f3fc';
+      ctx.beginPath(); ctx.arc(shX,shY,u*0.02,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(haX,haY,u*0.026,0,Math.PI*2); ctx.fill();
+      for (var f=-1;f<=1;f++){
+        ctx.beginPath();
+        ctx.moveTo(haX,haY);
+        ctx.lineTo(haX + side*u*0.028 + f*u*0.012, haY + u*0.038);
+        ctx.stroke();
+      }
+      noGlow(); ctx.restore();
+    });
+
+    /* ---- labels ---- */
+    label('BRAIN',  W*0.045, brainCy, brainCx-brainRx*0.92, brainCy, '#c4b5fd', 'left');
+    label('HEART',  W*0.045, heartCy, heartCx-heartS*1.25, heartCy, '#fda4af', 'left');
+    label('MEMORY', W*0.955, memCy,   memCx+memW/2+4, memCy, '#c4b5fd', 'right');
+    label('CPU',    W*0.955, cpuCy,   cpuCx+cpuS/2+u*0.03, cpuCy, '#6ee7b7', 'right');
+
+    if (!reduced) requestAnimationFrame(draw);
+  }
+
+  resize();
+  requestAnimationFrame(draw);
+  if (reduced){ /* single static frame already queued */ }
+  window.addEventListener('load', function(){ resize(); if (reduced) requestAnimationFrame(draw); });
+
+  /* heartbeat readout */
+  setInterval(function(){
+    bpmEl.textContent = String(69 + Math.round(Math.random()*5));
+  }, 2400);
+
+  /* ---- voice command demo ---- */
+  var commands = {
+    settings:  {heard:'Opening Settings for you…', done:'Settings is open. What would you like to change?'},
+    bluetooth: {heard:'Opening Settings, then Bluetooth…', done:'Done! Bluetooth is now turned on.'},
+    volume:    {heard:'Turning the volume up…', done:'Volume is up. Enjoy your music!'},
+    type:      {heard:'I am listening — say your message…', done:'Typed and ready to send. Anything else?'},
+    bangla:    {heard:'Hya, ami Bangla bolte pari!', done:'Bangla, Hindi, English — 50+ languages. Just talk to me.'}
+  };
+  var timers = [];
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function speak(text){
+    try{
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      var utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US'; utter.rate = 1.02;
+      window.speechSynthesis.speak(utter);
+    }catch(e){ /* voice is a bonus; the visual demo still runs */ }
+  }
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var cmd = commands[chip.getAttribute('data-cmd')];
+      if (!cmd) return;
+      timers.forEach(clearTimeout); timers = [];
+      stage.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'});
+      statusEl.textContent = 'THINKING';
+      bubbleEl.textContent = cmd.heard;
+      actingUntil = performance.now() + 1500;
+      later(function(){
+        statusEl.textContent = 'SPEAKING';
+        stage.classList.add('speaking');
+        bubbleEl.textContent = cmd.done;
+        speakingUntil = performance.now() + 2600;
+        speak(cmd.done);
+      }, 1100);
+      later(function(){
+        statusEl.textContent = 'LISTENING';
+        stage.classList.remove('speaking');
+      }, 3900);
+    });
+  });
+
+  /* ---- look picker: animated looks + your own photo ---- */
+  var lookNames = {humanoid:'Neural Humanoid — animated.',brain:'Real AI Brain — animated.'};
+  document.querySelectorAll('.look-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.look-btn').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      stage.setAttribute('data-look', btn.getAttribute('data-look'));
+      document.getElementById('customPhoto').classList.remove('show');
+      bubbleEl.textContent = lookNames[btn.getAttribute('data-look')] + ' Eyes, mouth, brain and heartbeat keep moving.';
+      speakingUntil = performance.now() + 2200;
+      stage.classList.add('speaking');
+      setTimeout(function(){ stage.classList.remove('speaking'); }, 2300);
+    });
+  });
+  document.getElementById('photoInput').addEventListener('change', function(e){
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = document.getElementById('customPhoto');
+      img.src = reader.result;
+      img.classList.add('show');
+      bubbleEl.textContent = 'Your photo is in front now — and I still move and talk beside it.';
+      speakingUntil = performance.now() + 2200;
+      stage.classList.add('speaking');
+      setTimeout(function(){ stage.classList.remove('speaking'); }, 2300);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  /* ---- side menu preview ---- */
+  document.querySelectorAll('.side-item').forEach(function(item){
+    item.addEventListener('click', function(){
+      document.querySelectorAll('.side-item').forEach(function(i){ i.setAttribute('aria-selected','false'); });
+      item.setAttribute('aria-selected','true');
+      document.querySelectorAll('.panel-view').forEach(function(p){ p.classList.remove('active'); });
+      document.getElementById('panel-' + item.getAttribute('data-panel')).classList.add('active');
+    });
+  });
+
+  /* ---- Full PC control permission ---- */
+  var permSwitch = document.getElementById('permSwitch');
+  var permNote = document.getElementById('permNote');
+  permSwitch.addEventListener('click', function(){
+    var on = permSwitch.getAttribute('aria-checked') !== 'true';
+    permSwitch.setAttribute('aria-checked', String(on));
+    permNote.innerHTML = on
+      ? '<b>Permission on:</b> “Click there” — and the glowing cursor clicks there.'
+      : '<b>Permission off:</b> Foyez AI Voice Assistant will ask before it clicks anything.';
+  });
+
+  /* ---- custom plugin (preview) ---- */
+  document.getElementById('addPluginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var input = document.getElementById('pluginName');
+    var name = input.value.trim();
+    if (!name) return;
+    var chip = document.createElement('span');
+    chip.className = 'plugin-chip custom';
+    var dot = document.createElement('i');
+    chip.appendChild(dot);
+    chip.appendChild(document.createTextNode(name));
+    document.getElementById('pluginGrid').appendChild(chip);
+    input.value = '';
+  });
+
+  /* ---- ping (preview) ---- */
+  var pingBtn = document.getElementById('pingBtn');
+  pingBtn.addEventListener('click', function(){
+    var dot = document.getElementById('pingDot');
+    var text = document.getElementById('pingText');
+    dot.classList.add('live');
+    text.textContent = 'Pinging… sending a signal and waiting for the reply.';
+    pingBtn.disabled = true;
+    setTimeout(function(){
+      text.textContent = 'In the app, the reply time appears here — so you know the device is alive.';
+      pingBtn.disabled = false;
+    }, 1400);
+  });
+})();
+</script>
+<section style="text-align:center;padding:24px"><h2>📱 Phone / Cloud Companion</h2><p>Chat, translator, weather, news and notes work on your phone even if the laptop is OFF. Laptop control needs the laptop ON. Open <b>companion.html</b> from the app folder, or use the Phone / Cloud panel inside the app and scan the QR code.</p></section></body>
 </html>
